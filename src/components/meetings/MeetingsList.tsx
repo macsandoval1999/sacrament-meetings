@@ -2,18 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { getTodayDate } from "../../lib/helpers";
+import { getTodayDate } from "../../lib/utils/helpers";
 import SectionLoading from "../behaviors/SectionLoading";
 import type {
     ApiErrorResponse,
     PaginatedMeetingsData,
     PaginatedMeetingsResponse,
-} from "../../lib/api/api-responses";
-import type { SacramentMeeting } from "../../lib/meetings/meetings-types";
+} from "../../types/api-responses";
+import type { NewSacramentMeeting } from "../../types/meetings-types";
 import MeetingCard from "./MeetingCard";
 import { MeetingPagination } from "./MeetingPagination";
 
-export default function MeetingsList() {
+export default function MeetingsList({ canManage }: { canManage: boolean }) {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
@@ -32,7 +32,7 @@ export default function MeetingsList() {
     const [result, setResult] = useState<{
         query: string;
         page: number;
-        meetings: SacramentMeeting[];
+        meetings: NewSacramentMeeting[];
         pagination: PaginatedMeetingsData["pagination"];
     } | null>(null);
     const [error, setError] = useState<{
@@ -175,6 +175,7 @@ export default function MeetingsList() {
                             <MeetingCard
                                 key={meeting.id}
                                 meeting={meeting}
+                                canManage={canManage}
                                 conducted={
                                     today !== null && meeting.date < today
                                 }

@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { Suspense } from "react";
+import { connection } from "next/server";
+import { getCurrentAccount } from "@/lib/auth/access";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import ScrollToTop from "../components/behaviors/ScrollToTop";
 import "./globals.css";
-
-
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const siteTitle = "Sacrament Meetings";
 const siteDescription =
     "Sacrament meeting agendas and ward announcements. View your ward's schedule and updates. Built with Next.js, TypeScript, and Tailwind CSS.";
 
-
-
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000";
-
-
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
@@ -60,7 +56,11 @@ export const metadata: Metadata = {
     },
 };
 
-
+async function HeaderWithSession() {
+    await connection();
+    const account = await getCurrentAccount();
+    return <Header account={account} />;
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
@@ -71,7 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Suspense fallback={null}>
                     <ScrollToTop />
                 </Suspense>
-                <Header />
+                <Suspense fallback={<Header account={null} />}>
+                    <HeaderWithSession />
+                </Suspense>
                 <div className="flex min-h-screen flex-col lg:pl-72">
                     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
                         {children}

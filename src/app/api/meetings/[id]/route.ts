@@ -2,7 +2,7 @@ import {
     deleteMeeting,
     getMeeting,
     updateMeeting,
-} from "@/lib/meetings/controllers/meetings-controllers";
+} from "@/lib/db/controllers/meetings-controllers";
 
 /**
  * @openapi
@@ -32,6 +32,7 @@ import {
  *     tags:
  *       - Meetings
  *     summary: Replace a meeting by ID
+ *     description: Requires a bishopric or admin session.
  *     parameters:
  *       - in: path
  *         name: id
@@ -50,6 +51,10 @@ import {
  *         description: Meeting updated.
  *       '400':
  *         description: Invalid meeting ID, JSON, or meeting data.
+ *       '401':
+ *         description: Authentication required.
+ *       '403':
+ *         description: Bishopric or admin access required.
  *       '404':
  *         description: No meeting exists for the requested ID.
  *       '415':
@@ -62,6 +67,7 @@ import {
  *     tags:
  *       - Meetings
  *     summary: Delete a meeting by ID
+ *     description: Requires a bishopric or admin session.
  *     parameters:
  *       - in: path
  *         name: id
@@ -74,6 +80,10 @@ import {
  *         description: Meeting deleted; the response data contains the deleted meeting.
  *       '400':
  *         description: Invalid meeting ID.
+ *       '401':
+ *         description: Authentication required.
+ *       '403':
+ *         description: Bishopric or admin access required.
  *       '404':
  *         description: No meeting exists for the requested ID.
  *       '500':

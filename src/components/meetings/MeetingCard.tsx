@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { formatMeetingDate } from "../../lib/helpers";
-import type { SacramentMeeting } from "../../lib/meetings/meetings-types";
+import { formatMeetingDate } from "../../lib/utils/helpers";
+import type { NewSacramentMeeting } from "../../types/meetings-types";
 import DeleteMeetingButton from "./DeleteMeetingButton";
 
 export default function MeetingCard({
     meeting,
     conducted = false,
+    canManage,
 }: {
-    meeting: SacramentMeeting;
+    meeting: NewSacramentMeeting;
     conducted?: boolean;
+    canManage: boolean;
 }) {
     const meetingDate = formatMeetingDate(meeting.date);
     let editControl = (
@@ -49,9 +51,7 @@ export default function MeetingCard({
                     href={`/meetings/${meeting.id}`}
                     className="rounded-sm hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
-                    <time dateTime={meeting.date}>
-                        {meetingDate}
-                    </time>
+                    <time dateTime={meeting.date}>{meetingDate}</time>
                 </Link>
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted">
@@ -64,10 +64,12 @@ export default function MeetingCard({
             >
                 View agenda <span aria-hidden="true">&rarr;</span>
             </Link>
-            <div className="mt-4 flex flex-wrap items-center gap-5">
-                {editControl}
-                <DeleteMeetingButton id={meeting.id} date={meeting.date} />
-            </div>
+            {canManage && (
+                <div className="mt-4 flex flex-wrap items-center gap-5">
+                    {editControl}
+                    <DeleteMeetingButton id={meeting.id} date={meeting.date} />
+                </div>
+            )}
         </article>
     );
 }

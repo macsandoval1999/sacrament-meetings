@@ -9,28 +9,28 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import type {
-    MeetingFormInput,
-    MeetingFormState,
-    SacramentMeeting,
-} from "@/lib/meetings/meetings-types";
-import type { Hymn } from "@/lib/hymns/hymns-types";
+    NewMeetingFormSubmission,
+    MeetingFormErrors,
+    NewSacramentMeeting,
+} from "@/types/meetings-types";
+import type { ExistingHymn } from "@/types/hymns-types";
 
 interface MeetingFormProps {
     action: (
-        state: MeetingFormState,
+        state: MeetingFormErrors,
         formData: FormData
-    ) => Promise<MeetingFormState>;
-    meeting?: SacramentMeeting;
-    hymns: Hymn[];
+    ) => Promise<MeetingFormErrors>;
+    meeting?: NewSacramentMeeting;
+    hymns: ExistingHymn[];
 }
 
-const initialState: MeetingFormState = { message: "", errors: {} };
+const initialState: MeetingFormErrors = { message: "", errors: {} };
 const fieldClassName =
     "mt-2 block w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const labelClassName = "block font-semibold text-foreground";
 const errorClassName = "mt-1 min-h-5 text-sm text-red-200";
 
-function getInitialValues(meeting?: SacramentMeeting): MeetingFormInput {
+function getInitialValues(meeting?: NewSacramentMeeting): NewMeetingFormSubmission {
     if (!meeting) {
         return {
             date: "",
@@ -77,7 +77,9 @@ function getInitialValues(meeting?: SacramentMeeting): MeetingFormInput {
         stake_business: meeting.stake_business,
         sacrament_hymn_id: String(meeting.sacrament_hymn.id),
         intermediate_hymn_id: intermediateHymnId,
-        musical_number_ids: (meeting.musical_numbers ?? []).map((hymn) => String(hymn.id)).join("\n"),
+        musical_number_ids: (meeting.musical_numbers ?? [])
+            .map((hymn) => String(hymn.id))
+            .join("\n"),
         speakers: speakerLines.join("\n"),
         closing_hymn_id: String(meeting.closing_hymn.id),
         closing_prayer: meeting.closing_prayer,
@@ -88,8 +90,8 @@ function FieldError({
     field,
     errors,
 }: {
-    field: keyof MeetingFormInput;
-    errors: MeetingFormState["errors"];
+    field: keyof NewMeetingFormSubmission;
+    errors: MeetingFormErrors["errors"];
 }) {
     let message = "";
     const fieldErrors = errors[field];
@@ -108,12 +110,16 @@ function FieldError({
     );
 }
 
-export default function MeetingForm({ action, meeting, hymns }: MeetingFormProps) {
+export default function MeetingForm({
+    action,
+    meeting,
+    hymns,
+}: MeetingFormProps) {
     const [state, formAction, pending] = useActionState(action, initialState);
     const values = getInitialValues(meeting);
 
     function getFieldErrorProps(
-        field: keyof MeetingFormInput,
+        field: keyof NewMeetingFormSubmission,
         helpId?: string
     ) {
         const describedBy = [`${field}-error`];
@@ -321,7 +327,10 @@ export default function MeetingForm({ action, meeting, hymns }: MeetingFormProps
             <fieldset className="grid gap-5 rounded-lg border border-border p-4 sm:grid-cols-2">
                 <legend className="px-2 font-semibold">Sacrament hymn</legend>
                 <div>
-                    <label className={labelClassName} htmlFor="sacrament_hymn_id">
+                    <label
+                        className={labelClassName}
+                        htmlFor="sacrament_hymn_id"
+                    >
                         Hymn
                     </label>
                     <select
@@ -339,12 +348,18 @@ export default function MeetingForm({ action, meeting, hymns }: MeetingFormProps
                             </option>
                         ))}
                     </select>
-                    <FieldError field="sacrament_hymn_id" errors={state.errors} />
+                    <FieldError
+                        field="sacrament_hymn_id"
+                        errors={state.errors}
+                    />
                 </div>
             </fieldset>
 
             <div>
-                <label className={labelClassName} htmlFor="intermediate_hymn_id">
+                <label
+                    className={labelClassName}
+                    htmlFor="intermediate_hymn_id"
+                >
                     Intermediate hymn (optional)
                 </label>
                 <select
@@ -361,14 +376,20 @@ export default function MeetingForm({ action, meeting, hymns }: MeetingFormProps
                         </option>
                     ))}
                 </select>
-                <FieldError field="intermediate_hymn_id" errors={state.errors} />
+                <FieldError
+                    field="intermediate_hymn_id"
+                    errors={state.errors}
+                />
             </div>
 
             <div>
                 <label className={labelClassName} htmlFor="musical_number_ids">
                     Musical hymns (optional)
                 </label>
-                <p id="musical-numbers-help" className="mt-1 text-sm text-muted">
+                <p
+                    id="musical-numbers-help"
+                    className="mt-1 text-sm text-muted"
+                >
                     Enter one hymn number per line.
                 </p>
                 <textarea
@@ -379,7 +400,10 @@ export default function MeetingForm({ action, meeting, hymns }: MeetingFormProps
                     placeholder={"152\n301"}
                     defaultValue={values.musical_number_ids}
                     className={fieldClassName}
-                    {...getFieldErrorProps("musical_number_ids", "musical-numbers-help")}
+                    {...getFieldErrorProps(
+                        "musical_number_ids",
+                        "musical-numbers-help"
+                    )}
                 />
                 <FieldError field="musical_number_ids" errors={state.errors} />
             </div>
@@ -389,7 +413,8 @@ export default function MeetingForm({ action, meeting, hymns }: MeetingFormProps
                     Speakers
                 </label>
                 <p id="speakers-help" className="mt-1 text-sm text-muted">
-                    Enter one speaker per line as Name | Topic. The topic is optional.
+                    Enter one speaker per line as Name | Topic. The topic is
+                    optional.
                 </p>
                 <textarea
                     id="speakers"

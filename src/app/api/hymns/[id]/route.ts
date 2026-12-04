@@ -2,7 +2,7 @@ import {
     deleteHymnById,
     getHymnById,
     updateHymnById,
-} from "@/lib/hymns/controllers/hymns-controllers";
+} from "@/lib/db/controllers/hymns-controllers";
 
 /**
  * @openapi
@@ -24,7 +24,7 @@ import {
  *   put:
  *     tags: [Hymns]
  *     summary: Replace a hymn by ID
- *     description: The request ID must match the ID in the URL.
+ *     description: Requires a bishopric or admin session. The request ID must match the ID in the URL.
  *     parameters:
  *       - in: path
  *         name: id
@@ -39,6 +39,8 @@ import {
  *       '200':
  *         description: Hymn updated.
  *       '400': { description: Invalid hymn ID, JSON, or hymn data }
+ *       '401': { description: Authentication required }
+ *       '403': { description: Bishopric or admin access required }
  *       '404': { description: Hymn not found }
  *       '409': { description: Duplicate hymn title }
  *       '415': { description: Expected application/json }
@@ -46,6 +48,7 @@ import {
  *   delete:
  *     tags: [Hymns]
  *     summary: Delete a hymn by ID
+ *     description: Requires a bishopric or admin session.
  *     parameters:
  *       - in: path
  *         name: id
@@ -55,6 +58,8 @@ import {
  *       '200':
  *         description: Deleted hymn.
  *       '400': { description: Invalid hymn ID }
+ *       '401': { description: Authentication required }
+ *       '403': { description: Bishopric or admin access required }
  *       '404': { description: Hymn not found }
  *       '409': { description: Hymn is used by a meeting }
  *       '500': { description: Hymn deletion failed }

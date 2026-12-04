@@ -1,7 +1,7 @@
 import {
     createMeeting,
     getMeetings,
-} from "@/lib/meetings/controllers/meetings-controllers";
+} from "@/lib/db/controllers/meetings-controllers";
 
 /**
  * @openapi
@@ -51,6 +51,7 @@ import {
  *     tags:
  *       - Meetings
  *     summary: Create a meeting
+ *     description: Requires a bishopric or admin session.
  *     requestBody:
  *       required: true
  *       content:
@@ -62,6 +63,10 @@ import {
  *         description: Meeting created.
  *       '400':
  *         description: Invalid JSON or meeting data.
+ *       '401':
+ *         description: Authentication required.
+ *       '403':
+ *         description: Bishopric or admin access required.
  *       '415':
  *         description: The request must use application/json.
  *       '409':

@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatMeetingDate, getUpcomingSundayDate } from "../../lib/helpers";
+import {
+    formatMeetingDate,
+    getUpcomingSundayDate,
+} from "../../lib/utils/helpers";
 import MeetingDetails from "./MeetingDetails";
 import type {
     ApiErrorResponse,
     MeetingByDateResponse,
-} from "../../lib/api/api-responses";
-import type { SacramentMeeting } from "../../lib/meetings/meetings-types";
+} from "../../types/api-responses";
+import type { NewSacramentMeeting } from "../../types/meetings-types";
 import SectionLoading from "../behaviors/SectionLoading";
 
 export default function CurrentMeeting() {
-    const [meeting, setMeeting] = useState<SacramentMeeting | null>(null);
+    const [meeting, setMeeting] = useState<NewSacramentMeeting | null>(null);
     const [date, setDate] = useState<string | null>(null);
     const [error, setError] = useState("");
 

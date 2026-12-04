@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import MeetingForm from "@/components/meetings/MeetingForm";
-import { updateMeeting } from "@/lib/meetings/meetings-actions";
-import { getMeetingById } from "@/lib/meetings/models/meetings-models";
+import { updateMeeting } from "@/lib/actions/meetings-actions";
+import { getMeetingById } from "@/lib/db/models/meetings-models";
 import { notFound } from "next/navigation";
-import { getAllHymns } from "@/lib/hymns/models/hymns-models";
+import { getAllHymns } from "@/lib/db/models/hymns-models";
 
 interface EditMeetingPageProps {
     params: Promise<{ id: string }>;

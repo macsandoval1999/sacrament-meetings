@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 import SectionLoading from "@/components/behaviors/SectionLoading";
 import MeetingDetails from "@/components/meetings/MeetingDetails";
-import { getMeetingById } from "@/lib/meetings/models/meetings-models";
-import { parseMeetingId } from "@/lib/meetings/meetings-validation";
+import { getMeetingById } from "@/lib/db/models/meetings-models";
+import { parseMeetingId } from "@/lib/utils/meetings-validation";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-
 
 export async function generateMetadata({
     params,
@@ -19,11 +18,7 @@ export async function generateMetadata({
     };
 }
 
-async function MeetingContent({
-    params,
-}: {
-    params: Promise<{ id: string }>;
-}) {
+async function MeetingContent({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const meetingId = parseMeetingId(id);
     if (meetingId === null) {

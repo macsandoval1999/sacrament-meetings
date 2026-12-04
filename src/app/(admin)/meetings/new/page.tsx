@@ -1,6 +1,6 @@
 import MeetingForm from "@/components/meetings/MeetingForm";
-import { createMeeting } from "@/lib/meetings/meetings-actions";
-import { getAllHymns } from "@/lib/hymns/models/hymns-models";
+import { createMeeting } from "@/lib/actions/meetings-actions";
+import { getAllHymns } from "@/lib/db/models/hymns-models";
 import { Suspense } from "react";
 
 async function NewMeetingForm() {
@@ -15,7 +15,13 @@ export default function NewMeetingPage() {
             <p className="mb-6 mt-3 text-muted">
                 Add the meeting date and complete agenda.
             </p>
-            <Suspense fallback={<p role="status" className="text-muted">Loading hymns...</p>}>
+            <Suspense
+                fallback={
+                    <p role="status" className="text-muted">
+                        Loading hymns...
+                    </p>
+                }
+            >
                 <NewMeetingForm />
             </Suspense>
         </section>

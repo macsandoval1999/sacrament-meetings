@@ -13,6 +13,115 @@
   ],
   "components": {
     "schemas": {
+      "AccountRegistration": {
+        "type": "object",
+        "required": [
+          "displayName",
+          "username",
+          "email",
+          "password"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50,
+            "pattern": "^[a-zA-Z0-9_]+$"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 8,
+            "description": "At most 72 UTF-8 bytes."
+          }
+        }
+      },
+      "AccountUpdate": {
+        "type": "object",
+        "required": [
+          "displayName",
+          "username",
+          "email"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50,
+            "pattern": "^[a-zA-Z0-9_]+$"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 8,
+            "description": "Optional; at most 72 UTF-8 bytes."
+          }
+        }
+      },
+      "AccountAdminUpdate": {
+        "type": "object",
+        "required": [
+          "displayName",
+          "username",
+          "email",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50,
+            "pattern": "^[a-zA-Z0-9_]+$"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 8,
+            "description": "Optional; at most 72 UTF-8 bytes."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "bishopric",
+              "admin"
+            ]
+          }
+        }
+      },
       "Hymn": {
         "type": "object",
         "required": [
@@ -777,6 +886,7 @@
           "Meetings"
         ],
         "summary": "Create a meeting",
+        "description": "Requires a bishopric or admin session.",
         "requestBody": {
           "required": true,
           "content": {
@@ -793,6 +903,12 @@
           },
           "400": {
             "description": "Invalid JSON or meeting data."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Bishopric or admin access required."
           },
           "409": {
             "description": "A meeting already exists for the requested date."
@@ -844,6 +960,7 @@
           "Meetings"
         ],
         "summary": "Replace a meeting by ID",
+        "description": "Requires a bishopric or admin session.",
         "parameters": [
           {
             "in": "path",
@@ -872,6 +989,12 @@
           "400": {
             "description": "Invalid meeting ID, JSON, or meeting data."
           },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Bishopric or admin access required."
+          },
           "404": {
             "description": "No meeting exists for the requested ID."
           },
@@ -891,6 +1014,7 @@
           "Meetings"
         ],
         "summary": "Delete a meeting by ID",
+        "description": "Requires a bishopric or admin session.",
         "parameters": [
           {
             "in": "path",
@@ -909,11 +1033,78 @@
           "400": {
             "description": "Invalid meeting ID."
           },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Bishopric or admin access required."
+          },
           "404": {
             "description": "No meeting exists for the requested ID."
           },
           "500": {
             "description": "The meeting could not be deleted."
+          }
+        }
+      }
+    },
+    "/api/me/account": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "View the signed-in account",
+        "responses": {
+          "200": {
+            "description": "Account without password hash."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "500": {
+            "description": "Account could not be retrieved."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Update the signed-in account without changing its role",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Account updated."
+          },
+          "400": {
+            "description": "Invalid JSON or account data."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Role changes are not allowed here."
+          },
+          "404": {
+            "description": "Account no longer exists."
+          },
+          "409": {
+            "description": "Email or username already exists."
+          },
+          "415": {
+            "description": "Expected application/json."
+          },
+          "500": {
+            "description": "Account could not be updated."
           }
         }
       }
@@ -971,6 +1162,7 @@
           "Hymns"
         ],
         "summary": "Create a hymn",
+        "description": "Requires a bishopric or admin session.",
         "requestBody": {
           "required": true,
           "content": {
@@ -987,6 +1179,12 @@
           },
           "400": {
             "description": "Invalid JSON or hymn data."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Bishopric or admin access required."
           },
           "409": {
             "description": "Duplicate hymn ID or title."
@@ -1037,7 +1235,7 @@
           "Hymns"
         ],
         "summary": "Replace a hymn by ID",
-        "description": "The request ID must match the ID in the URL.",
+        "description": "Requires a bishopric or admin session. The request ID must match the ID in the URL.",
         "parameters": [
           {
             "in": "path",
@@ -1068,6 +1266,12 @@
             "JSON": null,
             "or hymn data": null
           },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Bishopric or admin access required"
+          },
           "404": {
             "description": "Hymn not found"
           },
@@ -1087,6 +1291,7 @@
           "Hymns"
         ],
         "summary": "Delete a hymn by ID",
+        "description": "Requires a bishopric or admin session.",
         "parameters": [
           {
             "in": "path",
@@ -1104,6 +1309,12 @@
           },
           "400": {
             "description": "Invalid hymn ID"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Bishopric or admin access required"
           },
           "404": {
             "description": "Hymn not found"
@@ -1168,6 +1379,173 @@
           },
           "500": {
             "description": "Hymn retrieval failed."
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Register a member account",
+        "description": "All registrations receive the member role; passwords are never returned.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountRegistration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created."
+          },
+          "400": {
+            "description": "Invalid JSON or account data."
+          },
+          "409": {
+            "description": "Email or username already exists."
+          },
+          "415": {
+            "description": "Expected application/json."
+          },
+          "500": {
+            "description": "The account could not be created."
+          }
+        }
+      }
+    },
+    "/api/accounts": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "List accounts (bishopric or admin)",
+        "responses": {
+          "200": {
+            "description": "Account list without password hashes."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Bishopric or admin access required."
+          },
+          "500": {
+            "description": "Accounts could not be retrieved."
+          }
+        }
+      }
+    },
+    "/api/accounts/{id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "View own account, or any account as bishopric or admin",
+        "responses": {
+          "200": {
+            "description": "Account without password hash."
+          },
+          "400": {
+            "description": "Invalid account ID."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Account not found."
+          },
+          "500": {
+            "description": "Account could not be retrieved."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Replace an account and its role (admin only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountAdminUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Account updated."
+          },
+          "400": {
+            "description": "Invalid account ID",
+            "JSON": null,
+            "or account data.": null
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Admin access required."
+          },
+          "404": {
+            "description": "Account not found."
+          },
+          "409": {
+            "description": "Email or username already exists."
+          },
+          "415": {
+            "description": "Expected application/json."
+          },
+          "500": {
+            "description": "Account could not be updated."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Delete an account (admin only)",
+        "responses": {
+          "200": {
+            "description": "Account deleted."
+          },
+          "400": {
+            "description": "Invalid account ID."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Admin access required."
+          },
+          "404": {
+            "description": "Account not found."
+          },
+          "500": {
+            "description": "Account could not be deleted."
           }
         }
       }

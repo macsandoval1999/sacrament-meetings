@@ -17,6 +17,23 @@ the following Sunday. The calculation uses the server's local time zone.
 If there is no meeting for that date, the page displays a message instead.
 
 Run `npm run lint` and `npm run build` to check the application.
+Run `npm test` for isolated API route and permission tests. These tests mock the
+database and do not write to Neon. Shared test-only auth settings live in
+`tests/globalSetup.ts`, and common request and cookie helpers live in
+`tests/test-utils.ts`.
+
+Accounts use Auth.js credentials with bcrypt password hashes. Add a unique,
+stable `AUTH_SECRET` to `.env.local` and the deployment environment, then
+restart the development server. Generate a secret locally with
+`node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`;
+keep it private and do not commit it. The accounts table must be created in
+Neon before registering. New registrations are always members; promote the
+first admin directly in the database, then use the admin dashboard for later
+role changes. Bishopric and admins can manage meetings and view accounts;
+only admins can edit or delete other accounts. Roles are read from the database
+on each request, so role changes and deletions take effect for existing sessions.
+Hymn changes also require bishopric or admin access because hymns are shared
+with meeting agendas. Reading meetings and hymns remains public.
 
 Interactive API documentation is available at `/api-docs`. Run `npm run swagdoc`
 after updating the OpenAPI comments in the API route handlers or the schemas in

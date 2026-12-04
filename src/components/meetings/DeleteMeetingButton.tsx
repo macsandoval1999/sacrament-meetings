@@ -6,8 +6,8 @@
 "use client";
 
 import { useRef } from "react";
-import { deleteMeeting } from "@/lib/meetings/meetings-actions";
-import { formatMeetingDate } from "@/lib/helpers";
+import { deleteMeeting } from "@/lib/actions/meetings-actions";
+import { formatMeetingDate } from "@/lib/utils/helpers";
 
 export default function DeleteMeetingButton({
     id,

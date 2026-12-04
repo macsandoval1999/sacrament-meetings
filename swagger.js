@@ -9,6 +9,40 @@ const options = {
         servers: [{ url: "/", description: "Current server" }],
         components: {
             schemas: {
+                AccountRegistration: {
+                    type: "object",
+                    required: ["displayName", "username", "email", "password"],
+                    additionalProperties: false,
+                    properties: {
+                        displayName: { type: "string", minLength: 1, maxLength: 100 },
+                        username: { type: "string", minLength: 3, maxLength: 50, pattern: "^[a-zA-Z0-9_]+$" },
+                        email: { type: "string", format: "email", maxLength: 254 },
+                        password: { type: "string", format: "password", minLength: 8, description: "At most 72 UTF-8 bytes." },
+                    },
+                },
+                AccountUpdate: {
+                    type: "object",
+                    required: ["displayName", "username", "email"],
+                    additionalProperties: false,
+                    properties: {
+                        displayName: { type: "string", minLength: 1, maxLength: 100 },
+                        username: { type: "string", minLength: 3, maxLength: 50, pattern: "^[a-zA-Z0-9_]+$" },
+                        email: { type: "string", format: "email", maxLength: 254 },
+                        password: { type: "string", format: "password", minLength: 8, description: "Optional; at most 72 UTF-8 bytes." },
+                    },
+                },
+                AccountAdminUpdate: {
+                    type: "object",
+                    required: ["displayName", "username", "email", "role"],
+                    additionalProperties: false,
+                    properties: {
+                        displayName: { type: "string", minLength: 1, maxLength: 100 },
+                        username: { type: "string", minLength: 3, maxLength: 50, pattern: "^[a-zA-Z0-9_]+$" },
+                        email: { type: "string", format: "email", maxLength: 254 },
+                        password: { type: "string", format: "password", minLength: 8, description: "Optional; at most 72 UTF-8 bytes." },
+                        role: { type: "string", enum: ["member", "bishopric", "admin"] },
+                    },
+                },
                 Hymn: {
                     type: "object",
                     required: ["id", "title"],

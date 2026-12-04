@@ -1,7 +1,7 @@
 import {
     createHymn,
     getAllHymns,
-} from "@/lib/hymns/controllers/hymns-controllers";
+} from "@/lib/db/controllers/hymns-controllers";
 
 /**
  * @openapi
@@ -34,6 +34,7 @@ import {
  *   post:
  *     tags: [Hymns]
  *     summary: Create a hymn
+ *     description: Requires a bishopric or admin session.
  *     requestBody:
  *       required: true
  *       content:
@@ -45,6 +46,8 @@ import {
  *         description: Hymn created.
  *       '400':
  *         description: Invalid JSON or hymn data.
+ *       '401': { description: Authentication required. }
+ *       '403': { description: Bishopric or admin access required. }
  *       '409':
  *         description: Duplicate hymn ID or title.
  *       '415':

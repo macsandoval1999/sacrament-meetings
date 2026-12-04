@@ -1,9 +1,9 @@
-import { formatMeetingDate } from "../../lib/helpers";
+import { formatMeetingDate } from "../../lib/utils/helpers";
 import type { ReactNode } from "react";
-import type { Hymn } from "../../lib/hymns/hymns-types";
-import type { SacramentMeeting } from "../../lib/meetings/meetings-types";
+import type { ExistingHymn } from "../../types/hymns-types";
+import type { NewSacramentMeeting } from "../../types/meetings-types";
 
-function HymnEntry({ hymn }: { hymn: Hymn }) {
+function HymnEntry({ hymn }: { hymn: ExistingHymn }) {
     return (
         <>
             {hymn.title} <span className="text-muted">(#{hymn.id})</span>
@@ -14,7 +14,7 @@ function HymnEntry({ hymn }: { hymn: Hymn }) {
 export default function MeetingDetails({
     meeting,
 }: {
-    meeting: SacramentMeeting;
+    meeting: NewSacramentMeeting;
 }) {
     let announcementsContent = (
         <p className="mt-4 text-sm text-muted">No announcements.</p>
@@ -140,17 +140,13 @@ export default function MeetingDetails({
                         <dt className="text-sm font-semibold text-muted">
                             Ward business
                         </dt>
-                        <dd className="mt-1">
-                            {wardBusinessContent}
-                        </dd>
+                        <dd className="mt-1">{wardBusinessContent}</dd>
                     </div>
                     <div className="py-4">
                         <dt className="text-sm font-semibold text-muted">
                             Stake business
                         </dt>
-                        <dd className="mt-1">
-                            {stakeBusinessLabel}
-                        </dd>
+                        <dd className="mt-1">{stakeBusinessLabel}</dd>
                     </div>
                     <div className="py-4">
                         <dt className="text-sm font-semibold text-muted">
@@ -170,23 +166,22 @@ export default function MeetingDetails({
                             </dd>
                         </div>
                     )}
-                    {meeting.musical_numbers && meeting.musical_numbers.length > 0 && (
-                        <div className="py-4">
-                            <dt className="text-sm font-semibold text-muted">
-                                Musical numbers
-                            </dt>
-                            <dd className="mt-1">
-                                {musicalNumbersContent}
-                            </dd>
-                        </div>
-                    )}
+                    {meeting.musical_numbers &&
+                        meeting.musical_numbers.length > 0 && (
+                            <div className="py-4">
+                                <dt className="text-sm font-semibold text-muted">
+                                    Musical numbers
+                                </dt>
+                                <dd className="mt-1">
+                                    {musicalNumbersContent}
+                                </dd>
+                            </div>
+                        )}
                     <div className="py-4">
                         <dt className="text-sm font-semibold text-muted">
                             Speakers
                         </dt>
-                        <dd className="mt-1">
-                            {speakersContent}
-                        </dd>
+                        <dd className="mt-1">{speakersContent}</dd>
                     </div>
                     <div className="py-4">
                         <dt className="text-sm font-semibold text-muted">

@@ -1,4 +1,4 @@
-import { getAllPaginatedHymns } from "@/lib/hymns/controllers/hymns-controllers";
+import { getAllPaginatedHymns } from "@/lib/db/controllers/hymns-controllers";
 
 /**
  * @openapi

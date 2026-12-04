@@ -9,11 +9,14 @@
     "prebuild": "npm run swagdoc",
     "start": "next start",
     "lint": "eslint",
-    "swagdoc": "node swagger.js"
+    "swagdoc": "node swagger.js",
+    "test": "vitest run"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.1",
+    "bcryptjs": "^3.0.3",
     "next": "16.4.5",
+    "next-auth": "^5.0.0-beta.32",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "swagger-ui-react": "^5.35.0",
@@ -22,6 +25,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -30,6 +34,7 @@
     "eslint-config-next": "16.4.5",
     "swagger-jsdoc": "^6.3.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^2.1.9"
   }
 }
