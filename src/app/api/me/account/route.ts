@@ -7,6 +7,7 @@ import { connection } from "next/server";
  *   get:
  *     tags: [Accounts]
  *     summary: View the signed-in account
+ *     description: Requires a signed-in member, bishopric, or admin account.
  *     responses:
  *       '200': { description: Account without password hash. }
  *       '401': { description: Authentication required. }
@@ -14,6 +15,7 @@ import { connection } from "next/server";
  *   put:
  *     tags: [Accounts]
  *     summary: Update the signed-in account without changing its role
+ *     description: Requires a signed-in member, bishopric, or admin account.
  *     requestBody:
  *       required: true
  *       content:

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { formatMeetingDate } from "../../lib/utils/helpers";
-import type { NewSacramentMeeting } from "../../types/meetings-types";
+import { formatMeetingDate } from "@/lib/db/utils/helpers";
+import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
 import DeleteMeetingButton from "./DeleteMeetingButton";
 
 export default function MeetingCard({

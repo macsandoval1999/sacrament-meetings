@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import {
     formatMeetingDate,
     getUpcomingSundayDate,
-} from "../../lib/utils/helpers";
+} from "@/lib/db/utils/helpers";
 import MeetingDetails from "./MeetingDetails";
 import type {
     ApiErrorResponse,
     MeetingByDateResponse,
-} from "../../types/api-responses";
-import type { NewSacramentMeeting } from "../../types/meetings-types";
+} from "@/lib/interfaces/api-responses";
+import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
 import SectionLoading from "../behaviors/SectionLoading";
 
 export default function CurrentMeeting() {

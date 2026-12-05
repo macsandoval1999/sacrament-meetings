@@ -7,6 +7,7 @@ import { connection } from "next/server";
  *   get:
  *     tags: [Accounts]
  *     summary: List accounts (bishopric or admin)
+ *     description: Bishopric or admin access is required.
  *     responses:
  *       '200': { description: Account list without password hashes. }
  *       '401': { description: Authentication required. }

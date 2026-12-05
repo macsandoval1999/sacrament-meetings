@@ -1,20 +1,32 @@
-import { Suspense, type ReactNode } from "react";
-import { redirect } from "next/navigation";
-import { connection } from "next/server";
-import { canManageMeetings, getCurrentAccount } from "@/lib/auth/access";
+import type { ReactNode } from "react";
+import { Suspense } from "react";
+import SubNavLinks from "@/components/layout/SubNavLinks";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
     return (
-        <Suspense fallback={null}>
-            <AdminContent>{children}</AdminContent>
-        </Suspense>
+        <div>
+            <h1 className="text-3xl font-semibold tracking-tight">
+                Admin dashboard
+            </h1>
+            <Suspense
+                fallback={
+                    <nav
+                        aria-label="Admin dashboard sections"
+                        className="mb-8 border-b-2 border-border"
+                    />
+                }
+            >
+                <SubNavLinks
+                    label="Admin dashboard sections"
+                    links={[
+                        { href: "/admin", label: "Overview" },
+                        { href: "/admin/users", label: "Users" },
+                        { href: "/admin/meetings", label: "Meetings" },
+                        { href: "/admin/hymns", label: "Hymns" },
+                    ]}
+                />
+            </Suspense>
+            {children}
+        </div>
     );
-}
-
-async function AdminContent({ children }: { children: ReactNode }) {
-    await connection();
-    const account = await getCurrentAccount();
-    if (!account) redirect("/login");
-    if (!canManageMeetings(account.role)) redirect("/dashboard");
-    return children;
 }

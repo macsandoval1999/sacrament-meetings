@@ -15,6 +15,7 @@ import {
  *   get:
  *     tags: [Accounts]
  *     summary: View own account, or any account as bishopric or admin
+ *     description: Members can view only their own account. Bishopric and admin users can view other accounts.
  *     responses:
  *       '200': { description: Account without password hash. }
  *       '400': { description: Invalid account ID. }
@@ -25,6 +26,7 @@ import {
  *   put:
  *     tags: [Accounts]
  *     summary: Replace an account and its role (admin only)
+ *     description: Admin access is required.
  *     requestBody:
  *       required: true
  *       content:
@@ -43,6 +45,7 @@ import {
  *   delete:
  *     tags: [Accounts]
  *     summary: Delete an account (admin only)
+ *     description: Admin access is required.
  *     responses:
  *       '200': { description: Account deleted. }
  *       '400': { description: Invalid account ID. }

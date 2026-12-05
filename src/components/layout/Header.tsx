@@ -3,12 +3,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
-import { wardName } from "@/lib/utils/helpers";
+import { wardName } from "@/lib/db/utils/helpers";
 import NavLinks from "./NavLinks";
 import CurrentDate from "../behaviors/CurrentDate";
-import type { ExistingAccount } from "@/types/accounts-types";
+import type { ExistingAccount } from "@/lib/interfaces/accounts";
 
-export default function Header({ account }: { account: ExistingAccount | null }) {
+export default function Header({
+    account,
+    loading = false,
+}: {
+    account: ExistingAccount | null;
+    loading?: boolean;
+}) {
     const [isHidden, setIsHidden] = useState(false);
 
     useEffect(() => {
@@ -79,7 +85,7 @@ export default function Header({ account }: { account: ExistingAccount | null })
                     <CurrentDate />
                 </div>
                 <Suspense fallback={<div className="h-10 w-10 lg:hidden" />}>
-                    <NavLinks account={account} />
+                    <NavLinks account={account} loading={loading} />
                 </Suspense>
             </div>
         </header>

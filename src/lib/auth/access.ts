@@ -1,8 +1,9 @@
 import { auth } from "@/lib/auth/auth";
 import { getAccountById } from "@/lib/db/models/accounts-models";
-import type { ExistingAccount, AccountRole } from "@/types/accounts-types";
-import { parseWholeNumber } from "@/lib/utils/validate";
-import { getErrorResponse } from "@/lib/utils/helpers";
+import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { AccountRole } from "@/lib/db/types/accounts-types";
+import { parseWholeNumber } from "@/lib/db/utils/validate";
+import { getErrorResponse } from "@/lib/db/utils/helpers";
 
 export async function getCurrentAccount(): Promise<ExistingAccount | null> {
     const session = await auth();

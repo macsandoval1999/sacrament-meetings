@@ -6,7 +6,7 @@ import { register } from "@/lib/db/controllers/accounts-controllers";
  *   post:
  *     tags: [Accounts]
  *     summary: Register a member account
- *     description: All registrations receive the member role; passwords are never returned.
+ *     description: Public. No existing account role is required. All registrations receive the member role; passwords are never returned.
  *     requestBody:
  *       required: true
  *       content:

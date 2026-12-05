@@ -1,7 +1,7 @@
-import { formatMeetingDate } from "../../lib/utils/helpers";
+import { formatMeetingDate } from "@/lib/db/utils/helpers";
 import type { ReactNode } from "react";
-import type { ExistingHymn } from "../../types/hymns-types";
-import type { NewSacramentMeeting } from "../../types/meetings-types";
+import type { ExistingHymn } from "@/lib/interfaces/hymns";
+import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
 
 function HymnEntry({ hymn }: { hymn: ExistingHymn }) {
     return (

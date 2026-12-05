@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import type { ExistingHymn, NewHymn } from "@/types/hymns-types";
+import type { ExistingHymn, NewHymn } from "@/lib/interfaces/hymns";
 
 const sql = neon(process.env.DATABASE_URL!);
 
@@ -54,7 +54,9 @@ export async function getHymnById(id: number): Promise<ExistingHymn | null> {
     return hymns[0] as unknown as ExistingHymn;
 }
 
-export async function getHymnByTitle(title: string): Promise<ExistingHymn | null> {
+export async function getHymnByTitle(
+    title: string
+): Promise<ExistingHymn | null> {
     const hymns = await sql`
         SELECT id, title
         FROM hymns

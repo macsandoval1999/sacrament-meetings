@@ -27,3 +27,9 @@ The `lib` folder contains reusable data, API, and validation modules.
 
 The JSON API and the meeting Server Actions are backed by the same meeting
 models.
+
+- Server Actions (lib/actions): authentication, mutations, form submissions, and redirects
+- Client component handlers (components): receiving clicks/input, calling an action or API, showing loading/error state
+- API controllers (lib/db/controllers): HTTP endpoints under /api
+- Models (lib/db/models): database queries
+- Access helpers (lib/auth/access.ts): session and role checks

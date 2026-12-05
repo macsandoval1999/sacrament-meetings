@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import SectionLoading from "@/components/behaviors/SectionLoading";
 import MeetingDetails from "@/components/meetings/MeetingDetails";
 import { getMeetingById } from "@/lib/db/models/meetings-models";
-import { parseMeetingId } from "@/lib/utils/meetings-validation";
+import { parseMeetingId } from "@/lib/db/utils/meetings-validation";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";

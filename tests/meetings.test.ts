@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ExistingAccount } from "@/types/accounts-types";
-import type { NewSacramentMeeting } from "@/types/meetings-types";
+import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
 import type { Session } from "next-auth";
 import { jsonRequest } from "./test-utils";
 
@@ -19,10 +19,10 @@ vi.mock("@/lib/db/models/meetings-models", () => ({
     updateMeeting: vi.fn(),
     ITEMS_PER_PAGE: 6,
 }));
-vi.mock("@/lib/utils/meetings-validation", async (importOriginal) => {
+vi.mock("@/lib/db/utils/meetings-validation", async (importOriginal) => {
     const actual =
         await importOriginal<
-            typeof import("@/lib/utils/meetings-validation")
+            typeof import("@/lib/db/utils/meetings-validation")
         >();
     return { ...actual, validateMeetingHymns: vi.fn().mockResolvedValue({}) };
 });

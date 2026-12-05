@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { getTodayDate } from "../../lib/utils/helpers";
+import { getTodayDate } from "@/lib/db/utils/helpers";
 import SectionLoading from "../behaviors/SectionLoading";
 import type {
     ApiErrorResponse,
     PaginatedMeetingsData,
     PaginatedMeetingsResponse,
-} from "../../types/api-responses";
-import type { NewSacramentMeeting } from "../../types/meetings-types";
+} from "@/lib/interfaces/api-responses";
+import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
 import MeetingCard from "./MeetingCard";
 import { MeetingPagination } from "./MeetingPagination";
 

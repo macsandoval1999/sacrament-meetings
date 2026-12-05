@@ -12,8 +12,8 @@ import type {
     NewMeetingFormSubmission,
     MeetingFormErrors,
     NewSacramentMeeting,
-} from "@/types/meetings-types";
-import type { ExistingHymn } from "@/types/hymns-types";
+} from "@/lib/interfaces/meetings";
+import type { ExistingHymn } from "@/lib/interfaces/hymns";
 
 interface MeetingFormProps {
     action: (
@@ -30,7 +30,9 @@ const fieldClassName =
 const labelClassName = "block font-semibold text-foreground";
 const errorClassName = "mt-1 min-h-5 text-sm text-red-200";
 
-function getInitialValues(meeting?: NewSacramentMeeting): NewMeetingFormSubmission {
+function getInitialValues(
+    meeting?: NewSacramentMeeting
+): NewMeetingFormSubmission {
     if (!meeting) {
         return {
             date: "",

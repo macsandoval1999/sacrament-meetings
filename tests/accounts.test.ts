@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ExistingAccount } from "@/types/accounts-types";
+import type { ExistingAccount } from "@/lib/interfaces/accounts";
 import { jsonRequest } from "./test-utils";
 
 vi.mock("next/server", async (importOriginal) => {

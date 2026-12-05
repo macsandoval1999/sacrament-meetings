@@ -1,6 +1,9 @@
-import { parseWholeNumber } from "@/lib/utils/validate";
+import { parseWholeNumber } from "@/lib/db/utils/validate";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
-import type { MeetingFormErrors, ExistingSacramentMeeting } from "@/types/meetings-types";
+import type {
+    MeetingFormErrors,
+    ExistingSacramentMeeting,
+} from "@/lib/interfaces/meetings";
 
 export function isValidISODate(value: string): boolean {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -18,7 +21,9 @@ export function parseMeetingId(value: string): number | null {
     return parseWholeNumber(value, 0, 2147483647);
 }
 
-export async function validateMeetingHymns(meeting: Omit<ExistingSacramentMeeting, "id">) {
+export async function validateMeetingHymns(
+    meeting: Omit<ExistingSacramentMeeting, "id">
+) {
     const hymns = await getAllHymns();
     const errors: MeetingFormErrors["errors"] = {};
     if (!hymns.some((hymn) => hymn.id === meeting.opening_hymn_id)) {

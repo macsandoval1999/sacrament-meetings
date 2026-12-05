@@ -2,9 +2,12 @@ import type {
     ApiFieldError,
     ApiResponse,
     ApiResponseError,
-} from "@/types/api-responses";
-import type { ExistingHymn } from "@/types/hymns-types";
-import type { ExistingSacramentMeeting, NewSacramentMeeting } from "@/types/meetings-types";
+} from "@/lib/interfaces/api-responses";
+import type { ExistingHymn } from "@/lib/interfaces/hymns";
+import type {
+    ExistingSacramentMeeting,
+    NewSacramentMeeting,
+} from "@/lib/interfaces/meetings";
 
 // Helper function to format a meeting date string into a human-readable format
 export function formatMeetingDate(date: string): string {

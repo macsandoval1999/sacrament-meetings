@@ -2,9 +2,9 @@ import {
     getApiResponse,
     getErrorResponse,
     readJsonBody,
-} from "@/lib/utils/helpers";
+} from "@/lib/db/utils/helpers";
 import { getCurrentAccount, canManageMeetings } from "@/lib/auth/access";
-import { isDuplicateError, parseWholeNumber } from "@/lib/utils/validate";
+import { isDuplicateError, parseWholeNumber } from "@/lib/db/utils/validate";
 import {
     registerAccountSchema,
     updateAccountSchema,

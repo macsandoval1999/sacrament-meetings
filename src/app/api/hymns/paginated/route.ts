@@ -6,6 +6,7 @@ import { getAllPaginatedHymns } from "@/lib/db/controllers/hymns-controllers";
  *   get:
  *     tags: [Hymns]
  *     summary: Search hymns with pagination
+ *     description: Public. No account role is required.
  *     parameters:
  *       - in: query
  *         name: query

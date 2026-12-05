@@ -1,18 +1,15 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import type { ExistingAccount } from "@/types/accounts-types";
+import type { AccountFormProps } from "@/lib/interfaces/accounts";
 
-type Props = {
-    mode: "register" | "profile" | "admin";
-    account?: ExistingAccount;
-};
+const inputClass =
+    "mt-1 min-h-11 w-full rounded-lg border border-border bg-surface px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const buttonClass =
+    "min-h-11 rounded-lg bg-action px-4 py-2 font-semibold text-foreground hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-border bg-surface px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const buttonClass = "min-h-11 rounded-lg bg-action px-4 py-2 font-semibold text-foreground hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-export default function AccountForm({ mode, account }: Props) {
+export default function AccountForm({ mode, account }: AccountFormProps) {
     const router = useRouter();
     const [message, setMessage] = useState("");
     const [pending, setPending] = useState(false);
@@ -31,7 +28,7 @@ export default function AccountForm({ mode, account }: Props) {
         buttonLabel = "Save changes";
     }
 
-    async function submit(event: FormEvent<HTMLFormElement>) {
+    async function submit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         const form = event.currentTarget;
         const formData = new FormData(form);
@@ -71,7 +68,8 @@ export default function AccountForm({ mode, account }: Props) {
                 return;
             }
             const passwordInput = form.elements.namedItem("password");
-            if (passwordInput instanceof HTMLInputElement) passwordInput.value = "";
+            if (passwordInput instanceof HTMLInputElement)
+                passwordInput.value = "";
             setMessage("Account updated.");
             router.refresh();
         } catch (error) {
@@ -83,11 +81,17 @@ export default function AccountForm({ mode, account }: Props) {
     }
 
     async function remove() {
-        if (!account || !window.confirm(`Delete ${account.displayName}'s account?`)) return;
+        if (
+            !account ||
+            !window.confirm(`Delete ${account.displayName}'s account?`)
+        )
+            return;
         setPending(true);
         setMessage("");
         try {
-            const response = await fetch(`/api/accounts/${account.id}`, { method: "DELETE" });
+            const response = await fetch(`/api/accounts/${account.id}`, {
+                method: "DELETE",
+            });
             const result = await response.json();
             if (!response.ok) {
                 setMessage(result.message || "Unable to delete the account.");
@@ -103,38 +107,126 @@ export default function AccountForm({ mode, account }: Props) {
     }
 
     return (
-        <form onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-sm">
+        <form
+            onSubmit={submit}
+            className="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-sm"
+        >
             <div>
-                <label htmlFor={`${prefix}-name`} className="text-sm font-semibold">Name</label>
-                <input id={`${prefix}-name`} name="displayName" defaultValue={displayName} maxLength={100} required className={inputClass} />
+                <label
+                    htmlFor={`${prefix}-name`}
+                    className="text-sm font-semibold"
+                >
+                    Name
+                </label>
+                <input
+                    id={`${prefix}-name`}
+                    name="displayName"
+                    defaultValue={displayName}
+                    maxLength={100}
+                    required
+                    className={inputClass}
+                />
             </div>
             <div>
-                <label htmlFor={`${prefix}-username`} className="text-sm font-semibold">Username</label>
-                <input id={`${prefix}-username`} name="username" defaultValue={username} minLength={3} maxLength={50} pattern="[A-Za-z0-9_]+" required className={inputClass} />
+                <label
+                    htmlFor={`${prefix}-username`}
+                    className="text-sm font-semibold"
+                >
+                    Username
+                </label>
+                <input
+                    id={`${prefix}-username`}
+                    name="username"
+                    defaultValue={username}
+                    minLength={3}
+                    maxLength={50}
+                    pattern="[A-Za-z0-9_]+"
+                    required
+                    className={inputClass}
+                />
             </div>
             <div>
-                <label htmlFor={`${prefix}-email`} className="text-sm font-semibold">Email</label>
-                <input id={`${prefix}-email`} name="email" type="email" defaultValue={email} maxLength={254} required className={inputClass} />
+                <label
+                    htmlFor={`${prefix}-email`}
+                    className="text-sm font-semibold"
+                >
+                    Email
+                </label>
+                <input
+                    id={`${prefix}-email`}
+                    name="email"
+                    type="email"
+                    defaultValue={email}
+                    maxLength={254}
+                    required
+                    className={inputClass}
+                />
             </div>
             <div>
-                <label htmlFor={`${prefix}-password`} className="text-sm font-semibold">Password</label>
-                <input id={`${prefix}-password`} name="password" type="password" autoComplete="new-password" minLength={8} required={mode === "register"} className={inputClass} />
-                {mode !== "register" && <p className="mt-1 text-sm text-muted">Leave blank to keep the current password.</p>}
+                <label
+                    htmlFor={`${prefix}-password`}
+                    className="text-sm font-semibold"
+                >
+                    Password
+                </label>
+                <input
+                    id={`${prefix}-password`}
+                    name="password"
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    required={mode === "register"}
+                    className={inputClass}
+                />
+                {mode !== "register" && (
+                    <p className="mt-1 text-sm text-muted">
+                        Leave blank to keep the current password.
+                    </p>
+                )}
             </div>
             {mode === "admin" && (
                 <div>
-                    <label htmlFor={`${prefix}-role`} className="text-sm font-semibold">Role</label>
-                    <select id={`${prefix}-role`} name="role" defaultValue={role} className={inputClass}>
+                    <label
+                        htmlFor={`${prefix}-role`}
+                        className="text-sm font-semibold"
+                    >
+                        Role
+                    </label>
+                    <select
+                        id={`${prefix}-role`}
+                        name="role"
+                        defaultValue={role}
+                        className={inputClass}
+                    >
                         <option value="member">Member</option>
                         <option value="bishopric">Bishopric</option>
                         <option value="admin">Admin</option>
                     </select>
                 </div>
             )}
-            {message && <p role="status" className="text-sm">{message}</p>}
+            {message && (
+                <p role="status" className="text-sm">
+                    {message}
+                </p>
+            )}
             <div className="flex flex-wrap gap-3">
-                <button type="submit" disabled={pending} className={buttonClass}>{buttonLabel}</button>
-                {mode === "admin" && <button type="button" disabled={pending} onClick={remove} className="min-h-11 rounded-lg border border-red-700 px-4 py-2 font-semibold text-red-700">Delete account</button>}
+                <button
+                    type="submit"
+                    disabled={pending}
+                    className={buttonClass}
+                >
+                    {buttonLabel}
+                </button>
+                {mode === "admin" && (
+                    <button
+                        type="button"
+                        disabled={pending}
+                        onClick={remove}
+                        className="min-h-11 rounded-lg border border-red-700 px-4 py-2 font-semibold text-red-700"
+                    >
+                        Delete account
+                    </button>
+                )}
             </div>
         </form>
     );

@@ -2,8 +2,8 @@ import {
     getApiResponse,
     getErrorResponse,
     readJsonBody,
-} from "@/lib/utils/helpers";
-import { isDuplicateError } from "@/lib/utils/validate";
+} from "@/lib/db/utils/helpers";
+import { isDuplicateError } from "@/lib/db/utils/validate";
 import { managerAccessError } from "@/lib/auth/access";
 import {
     createHymn as addHymn,
@@ -17,7 +17,7 @@ import {
     updateHymnById as editHymnById,
 } from "../models/hymns-models";
 import { HymnSchema } from "../models/schemas/hymns-schemas";
-import { parseHymnId } from "@/lib/utils/hymns-validation";
+import { parseHymnId } from "@/lib/db/utils/hymns-validation";
 
 export async function getAllHymns(request: Request) {
     try {

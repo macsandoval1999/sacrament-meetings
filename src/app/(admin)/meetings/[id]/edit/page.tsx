@@ -4,9 +4,20 @@ import { updateMeeting } from "@/lib/actions/meetings-actions";
 import { getMeetingById } from "@/lib/db/models/meetings-models";
 import { notFound } from "next/navigation";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
+import type { Metadata } from "next";
 
 interface EditMeetingPageProps {
     params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+    params,
+}: EditMeetingPageProps): Promise<Metadata> {
+    const { id } = await params;
+    return {
+        title: `Edit Meeting #${id}`,
+        description: `Edit sacrament meeting #${id} and its agenda.`,
+    };
 }
 
 async function EditMeetingForm({ params }: EditMeetingPageProps) {

@@ -1,4 +1,4 @@
-import { parseWholeNumber } from "@/lib/utils/validate";
+import { parseWholeNumber } from "@/lib/db/utils/validate";
 
 export function parseHymnId(value: string): number | null {
     return parseWholeNumber(value, 1, 2147483647);

@@ -10,6 +10,7 @@ import {
  *   get:
  *     tags: [Hymns]
  *     summary: Get a hymn by ID
+ *     description: Public. No account role is required.
  *     parameters:
  *       - in: path
  *         name: id

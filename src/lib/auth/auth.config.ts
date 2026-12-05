@@ -14,19 +14,33 @@ export const authConfig = {
             const isProtected =
                 pathname.startsWith("/dashboard") ||
                 pathname.startsWith("/admin") ||
+                pathname.startsWith("/api-docs") ||
                 pathname === "/meetings/new" ||
                 /^\/meetings\/[^/]+\/edit$/.test(pathname);
 
             if (isProtected) {
-                if (isLoggedIn) return true;
-                return false;
+                if (!isLoggedIn) return false;
+                if (
+                    pathname.startsWith("/admin") ||
+                    pathname.startsWith("/api-docs")
+                ) {
+                    if (
+                        auth?.user?.role !== "bishopric" &&
+                        auth?.user?.role !== "admin"
+                    ) {
+                        return Response.redirect(
+                            new URL("/dashboard", nextUrl)
+                        );
+                    }
+                }
+                return true;
             }
 
             if (
                 isLoggedIn &&
                 (pathname === "/login" || pathname === "/register")
             ) {
-                return Response.redirect(new URL("/dashboard", nextUrl));
+                return Response.redirect(new URL("/", nextUrl));
             }
 
             return true;

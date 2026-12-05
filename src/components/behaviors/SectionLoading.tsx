@@ -2,7 +2,12 @@ import type { ReactNode } from "react";
 
 interface SectionLoadingProps {
     label: string;
-    variant: "meetings" | "meeting-details" | "search";
+    variant:
+        | "meetings"
+        | "meeting-details"
+        | "search"
+        | "admin-table"
+        | "api-docs";
 }
 
 const skeleton = "motion-safe:animate-pulse bg-border";
@@ -45,6 +50,43 @@ export default function SectionLoading({
                     <div className="h-40 rounded-xl border border-border bg-surface" />
                 </div>
                 <div className="mt-6 h-[32rem] rounded-xl border border-border bg-surface" />
+            </div>
+        );
+    } else if (variant === "admin-table") {
+        content = (
+            <div
+                aria-hidden="true"
+                className="mt-6 overflow-hidden rounded-xl border border-border"
+            >
+                {Array.from({ length: 6 }, (_, index) => (
+                    <div
+                        key={index}
+                        className="grid min-h-16 grid-cols-4 gap-4 border-b border-border bg-surface px-4 py-4 last:border-b-0"
+                    >
+                        <div className={`rounded ${skeleton}`} />
+                        <div className={`rounded ${skeleton}`} />
+                        <div className={`rounded ${skeleton}`} />
+                        <div className={`rounded ${skeleton}`} />
+                    </div>
+                ))}
+            </div>
+        );
+    } else if (variant === "api-docs") {
+        content = (
+            <div
+                aria-hidden="true"
+                className="mt-6 rounded-xl border border-border bg-surface p-6 shadow-sm"
+            >
+                <div className={`h-8 w-48 rounded ${skeleton}`} />
+                <div className="mt-6 grid gap-3">
+                    <div className={`h-14 rounded ${skeleton}`} />
+                    <div className={`h-14 rounded ${skeleton}`} />
+                    <div className={`h-14 rounded ${skeleton}`} />
+                </div>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div className={`h-32 rounded ${skeleton}`} />
+                    <div className={`h-32 rounded ${skeleton}`} />
+                </div>
             </div>
         );
     } else {

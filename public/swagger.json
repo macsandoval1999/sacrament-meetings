@@ -825,7 +825,7 @@
           "Meetings"
         ],
         "summary": "Get paginated meetings or a meeting by date",
-        "description": "When date is provided, page, limit, and query are ignored. Otherwise, results are ordered by date descending.",
+        "description": "Public. No account role is required. When date is provided, page, limit, and query are ignored. Otherwise, results are ordered by date descending.",
         "parameters": [
           {
             "in": "query",
@@ -928,6 +928,7 @@
           "Meetings"
         ],
         "summary": "Get a meeting by ID",
+        "description": "Public. No account role is required.",
         "parameters": [
           {
             "in": "path",
@@ -1054,6 +1055,7 @@
           "Accounts"
         ],
         "summary": "View the signed-in account",
+        "description": "Requires a signed-in member, bishopric, or admin account.",
         "responses": {
           "200": {
             "description": "Account without password hash."
@@ -1071,6 +1073,7 @@
           "Accounts"
         ],
         "summary": "Update the signed-in account without changing its role",
+        "description": "Requires a signed-in member, bishopric, or admin account.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1115,6 +1118,7 @@
           "Hymns"
         ],
         "summary": "Get hymns or search by ID/title",
+        "description": "Public. No account role is required.",
         "parameters": [
           {
             "in": "query",
@@ -1204,6 +1208,7 @@
           "Hymns"
         ],
         "summary": "Get a hymn by ID",
+        "description": "Public. No account role is required.",
         "parameters": [
           {
             "in": "path",
@@ -1334,6 +1339,7 @@
           "Hymns"
         ],
         "summary": "Search hymns with pagination",
+        "description": "Public. No account role is required.",
         "parameters": [
           {
             "in": "query",
@@ -1389,7 +1395,7 @@
           "Accounts"
         ],
         "summary": "Register a member account",
-        "description": "All registrations receive the member role; passwords are never returned.",
+        "description": "Public. No existing account role is required. All registrations receive the member role; passwords are never returned.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1425,6 +1431,7 @@
           "Accounts"
         ],
         "summary": "List accounts (bishopric or admin)",
+        "description": "Bishopric or admin access is required.",
         "responses": {
           "200": {
             "description": "Account list without password hashes."
@@ -1458,6 +1465,7 @@
           "Accounts"
         ],
         "summary": "View own account, or any account as bishopric or admin",
+        "description": "Members can view only their own account. Bishopric and admin users can view other accounts.",
         "responses": {
           "200": {
             "description": "Account without password hash."
@@ -1484,6 +1492,7 @@
           "Accounts"
         ],
         "summary": "Replace an account and its role (admin only)",
+        "description": "Admin access is required.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1528,6 +1537,7 @@
           "Accounts"
         ],
         "summary": "Delete an account (admin only)",
+        "description": "Admin access is required.",
         "responses": {
           "200": {
             "description": "Account deleted."

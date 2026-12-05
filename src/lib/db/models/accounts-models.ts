@@ -12,7 +12,7 @@ import type {
     NewAccount,
     UpdateExistingAccountSubmission,
     AdminUpdateExistingAccountSubmission,
-} from "@/types/accounts-types";
+} from "@/lib/interfaces/accounts";
 
 function getDatabase() {
     if (!process.env.DATABASE_URL) {
@@ -21,7 +21,9 @@ function getDatabase() {
     return neon(process.env.DATABASE_URL);
 }
 
-export async function getAccountById(id: number): Promise<ExistingAccount | null> {
+export async function getAccountById(
+    id: number
+): Promise<ExistingAccount | null> {
     const sql = getDatabase();
     const rows = await sql`
         SELECT id, display_name AS "displayName", username, email, role
@@ -52,7 +54,9 @@ export async function getAccountByIdentifier(identifier: string) {
     return credentialAccountSchema.parse(rows[0]);
 }
 
-export async function createAccount(input: NewAccount): Promise<ExistingAccount> {
+export async function createAccount(
+    input: NewAccount
+): Promise<ExistingAccount> {
     const account = registerAccountSchema.parse(input);
     const passwordHash = await bcrypt.hash(account.password, 12);
     const sql = getDatabase();

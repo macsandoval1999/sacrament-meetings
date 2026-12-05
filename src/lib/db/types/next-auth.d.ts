@@ -1,4 +1,4 @@
-import type { AccountRole } from "@/types/accounts-types";
+import type { AccountRole } from "@/lib/db/types/accounts-types";
 import "next-auth";
 import "@auth/core/jwt";
 

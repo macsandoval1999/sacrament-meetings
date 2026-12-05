@@ -7,8 +7,8 @@ import {
     getApiResponse,
     getErrorResponse,
     readJsonBody,
-} from "@/lib/utils/helpers";
-import { isDuplicateError } from "@/lib/utils/validate";
+} from "@/lib/db/utils/helpers";
+import { isDuplicateError } from "@/lib/db/utils/validate";
 import { managerAccessError } from "@/lib/auth/access";
 import {
     createMeeting as createMeetingInDatabase,
@@ -25,7 +25,7 @@ import {
     isValidISODate,
     parseMeetingId,
     validateMeetingHymns,
-} from "@/lib/utils/meetings-validation";
+} from "@/lib/db/utils/meetings-validation";
 
 async function doesDateExist(date: string): Promise<boolean> {
     const meeting = await getMeetingByDate(date);

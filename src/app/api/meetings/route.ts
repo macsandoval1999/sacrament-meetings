@@ -10,7 +10,7 @@ import {
  *     tags:
  *       - Meetings
  *     summary: Get paginated meetings or a meeting by date
- *     description: When date is provided, page, limit, and query are ignored. Otherwise, results are ordered by date descending.
+ *     description: Public. No account role is required. When date is provided, page, limit, and query are ignored. Otherwise, results are ordered by date descending.
  *     parameters:
  *       - in: query
  *         name: date

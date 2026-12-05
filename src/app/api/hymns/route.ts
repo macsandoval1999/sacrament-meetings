@@ -9,6 +9,7 @@ import {
  *   get:
  *     tags: [Hymns]
  *     summary: Get hymns or search by ID/title
+ *     description: Public. No account role is required.
  *     parameters:
  *       - in: query
  *         name: id

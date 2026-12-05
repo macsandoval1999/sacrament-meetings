@@ -1,5 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Home",
+    description:
+        "Welcome to Adobe Villa Ward sacrament meeting agendas, hymns, speakers, and announcements.",
+};
 
 export default function Home() {
     return (

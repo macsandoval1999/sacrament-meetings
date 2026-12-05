@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { authConfig } from "@/lib/auth/auth.config";
 import { getAccountByIdentifier } from "@/lib/db/models/accounts-models";
-import { validateNewData, verifyPassword } from "@/lib/utils/validate";
+import { validateNewData, verifyPassword } from "@/lib/db/utils/validate";
 
 // Configure NextAuth with credentials authentication, JWT sessions, and callbacks to add custom account fields to the token and session.
 // This authenticates users with an email or username and password, and adds the account ID, username, role, and preferred city to the JWT token and session.

@@ -11,6 +11,7 @@ import {
  *     tags:
  *       - Meetings
  *     summary: Get a meeting by ID
+ *     description: Public. No account role is required.
  *     parameters:
  *       - in: path
  *         name: id

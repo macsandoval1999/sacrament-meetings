@@ -2,6 +2,12 @@ import MeetingForm from "@/components/meetings/MeetingForm";
 import { createMeeting } from "@/lib/actions/meetings-actions";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
 import { Suspense } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "New Meeting",
+    description: "Create a new sacrament meeting agenda.",
+};
 
 async function NewMeetingForm() {
     const hymns = await getAllHymns();

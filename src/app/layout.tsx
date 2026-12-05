@@ -71,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Suspense fallback={null}>
                     <ScrollToTop />
                 </Suspense>
-                <Suspense fallback={<Header account={null} />}>
+                <Suspense fallback={<Header account={null} loading />}>
                     <HeaderWithSession />
                 </Suspense>
                 <div className="flex min-h-screen flex-col lg:pl-72">

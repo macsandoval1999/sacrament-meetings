@@ -1,9 +1,9 @@
 import type {
     ExistingSacramentMeeting,
     NewSacramentMeeting,
-} from "@/types/meetings-types";
+} from "@/lib/interfaces/meetings";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
-import { formatMeeting } from "@/lib/utils/helpers";
+import { formatMeeting } from "@/lib/db/utils/helpers";
 // We also import the neon database client for serverless database interactions. This allows us to interact with the database in a serverless environment. The way it works is by providing a lightweight client that can be used in serverless functions to query the database efficiently.
 import { neon } from "@neondatabase/serverless";
 
@@ -113,7 +113,10 @@ export async function getMeetingById(
     if (!meeting[0]) return null;
 
     const hymns = await getAllHymns();
-    return formatMeeting(meeting[0] as unknown as ExistingSacramentMeeting, hymns);
+    return formatMeeting(
+        meeting[0] as unknown as ExistingSacramentMeeting,
+        hymns
+    );
 }
 
 // GET by DATE: get one meeting by its date
@@ -134,7 +137,10 @@ export async function getMeetingByDate(
     if (!meeting[0]) return null;
 
     const hymns = await getAllHymns();
-    return formatMeeting(meeting[0] as unknown as ExistingSacramentMeeting, hymns);
+    return formatMeeting(
+        meeting[0] as unknown as ExistingSacramentMeeting,
+        hymns
+    );
 }
 
 export async function createMeeting(

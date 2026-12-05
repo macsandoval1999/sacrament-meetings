@@ -1,12 +1,12 @@
 /***** Imports *****/
 import { z } from "zod";
-import { isValidISODate } from "@/lib/utils/meetings-validation";
+import { isValidISODate } from "@/lib/db/utils/meetings-validation";
 import type {
     NewMeetingFormSubmission,
     MeetingFormErrors,
     NewSacramentMeeting,
     SpeakerItem,
-} from "@/types/meetings-types";
+} from "@/lib/interfaces/meetings";
 
 /***** Constants *****/
 const MEETING_TYPES = [
@@ -34,7 +34,9 @@ const MEETING_FORM_FIELDS = new Set<string>([
 ]);
 
 /***** Helper functions *****/
-function isMeetingFormField(field: string): field is keyof NewMeetingFormSubmission {
+function isMeetingFormField(
+    field: string
+): field is keyof NewMeetingFormSubmission {
     return MEETING_FORM_FIELDS.has(field);
 }
 

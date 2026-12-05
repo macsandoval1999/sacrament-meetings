@@ -1,4 +1,4 @@
-import { wardName } from "@/lib/utils/helpers";
+import { wardName } from "@/lib/db/utils/helpers";
 
 export default function Footer() {
     return (

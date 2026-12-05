@@ -1,5 +1,11 @@
 import Link from "next/link";
 import AccountForm from "@/components/accounts/AccountForm";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Create Account",
+    description: "Create an Adobe Villa Ward member account.",
+};
 
 export default function RegisterPage() {
     return (
