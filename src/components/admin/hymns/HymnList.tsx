@@ -6,6 +6,7 @@ import AdminToolbar from "../AdminDataSearchFilter";
 import AdminPagination from "../AdminDataPagination";
 import AdminTable from "../AdminDataTable";
 import HymnRow from "./HymnRow";
+import HymnCard from "./HymnCard";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -85,6 +86,16 @@ export default async function HymnList({
                 endItem={endItem}
                 totalItems={hymns.length}
                 itemLabel="hymns"
+                mobileChildren={rows.map((hymn: ExistingHymn) => (
+                    <HymnCard
+                        key={hymn.id}
+                        hymn={hymn}
+                        canEdit={
+                            current?.role === "bishopric" ||
+                            current?.role === "admin"
+                        }
+                    />
+                ))}
             >
                 {rows.map((hymn: ExistingHymn) => (
                     <HymnRow

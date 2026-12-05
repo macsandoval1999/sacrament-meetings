@@ -5,6 +5,7 @@ import AdminDataSearchFilter from "../AdminDataSearchFilter";
 import AdminDataPagination from "../AdminDataPagination";
 import AdminDataTable from "../AdminDataTable";
 import UserRow from "./UserRow";
+import UserCard from "./UserCard";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -90,6 +91,13 @@ export default async function UserList({
                 endItem={endItem}
                 totalItems={filtered.length}
                 itemLabel="users"
+                mobileChildren={rows.map((account: ExistingAccount) => (
+                    <UserCard
+                        key={account.id}
+                        account={account}
+                        canEdit={true}
+                    />
+                ))}
             >
                 {rows.map((account: ExistingAccount) => (
                     <UserRow

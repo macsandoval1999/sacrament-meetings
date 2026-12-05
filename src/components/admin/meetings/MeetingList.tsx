@@ -8,6 +8,7 @@ import AdminDataSearchFilter from "../AdminDataSearchFilter";
 import AdminDataPagination from "../AdminDataPagination";
 import AdminDataTable from "../AdminDataTable";
 import MeetingRow from "./MeetingRow";
+import MeetingCard from "./MeetingCard";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -104,6 +105,17 @@ export default async function MeetingList({
                 endItem={endItem}
                 totalItems={meetings.length}
                 itemLabel="meetings"
+                mobileChildren={rows.map((meeting: NewSacramentMeeting) => (
+                    <MeetingCard
+                        key={meeting.id}
+                        meeting={meeting}
+                        hymns={hymns}
+                        canEdit={
+                            current?.role === "bishopric" ||
+                            current?.role === "admin"
+                        }
+                    />
+                ))}
             >
                 {rows.map((meeting: NewSacramentMeeting) => (
                     <MeetingRow
