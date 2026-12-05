@@ -1,7 +1,6 @@
 import type { ExistingAccount } from "@/lib/interfaces/accounts";
 import { connection } from "next/server";
 import { getAccounts } from "@/lib/db/models/accounts-models";
-import { getCurrentAccount } from "@/lib/auth/access";
 import AdminDataSearchFilter from "../AdminDataSearchFilter";
 import AdminDataPagination from "../AdminDataPagination";
 import AdminDataTable from "../AdminDataTable";
@@ -26,7 +25,6 @@ export default async function UserList({
     const pageParam = typeof params.page === "string" ? Number(params.page) : 1;
     const page =
         Number.isSafeInteger(pageParam) && pageParam > 0 ? pageParam : 1;
-    const current = await getCurrentAccount();
     const accounts = await getAccounts();
 
     let filtered = accounts.filter((account) => {
@@ -97,7 +95,7 @@ export default async function UserList({
                     <UserRow
                         key={account.id}
                         account={account}
-                        canEdit={current?.role === "admin"}
+                        canEdit={true}
                     />
                 ))}
             </AdminDataTable>
