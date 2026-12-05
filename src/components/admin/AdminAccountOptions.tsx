@@ -70,6 +70,16 @@ export default function AdminAccountOptions({
 
             <dialog
                 ref={viewRef}
+                onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        close(viewRef.current);
+                    }
+                }}
+                onClick={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    close(viewRef.current);
+                }}
                 className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/75"
             >
                 <h2 className="text-2xl font-semibold">View account</h2>
@@ -103,6 +113,16 @@ export default function AdminAccountOptions({
             {canEdit && (
                 <dialog
                     ref={editRef}
+                    onKeyDown={(event) => {
+                        if (event.key === "Escape") {
+                            event.preventDefault();
+                            close(editRef.current);
+                        }
+                    }}
+                    onClick={(event) => {
+                        if (event.target !== event.currentTarget) return;
+                        close(editRef.current);
+                    }}
                     className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/75"
                 >
                     <h2 className="text-2xl font-semibold">Edit account</h2>

@@ -66,6 +66,16 @@ export default function HymnAdminControls({
             )}
             <dialog
                 ref={viewRef}
+                onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        close(viewRef.current);
+                    }
+                }}
+                onClick={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    close(viewRef.current);
+                }}
                 className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/75"
             >
                 <h2 className="text-2xl font-semibold">View hymn</h2>
@@ -90,6 +100,16 @@ export default function HymnAdminControls({
             {canEdit && (
                 <dialog
                     ref={editRef}
+                    onKeyDown={(event) => {
+                        if (event.key === "Escape") {
+                            event.preventDefault();
+                            close(editRef.current);
+                        }
+                    }}
+                    onClick={(event) => {
+                        if (event.target !== event.currentTarget) return;
+                        close(editRef.current);
+                    }}
                     className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/75"
                 >
                     <h2 className="text-2xl font-semibold">Edit hymn</h2>
