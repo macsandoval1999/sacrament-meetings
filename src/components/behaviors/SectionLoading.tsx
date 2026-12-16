@@ -43,6 +43,35 @@ export default function SectionLoading({
                 <div className="mt-6 h-[32rem] rounded-xl border border-border bg-surface" />
             </div>
         );
+    } else if (variant === "meeting-form") {
+        content = (
+            <div
+                aria-hidden="true"
+                className="mt-6 grid max-w-3xl gap-6 rounded-xl border border-border bg-surface p-6 shadow-sm motion-safe:animate-pulse sm:grid-cols-2 sm:p-8"
+            >
+                <div className="sm:col-span-2">
+                    <div className={`h-4 w-24 ${skeleton}`} />
+                    <div className={`mt-2 h-12 rounded-lg ${skeleton}`} />
+                </div>
+                {Array.from({ length: 4 }, (_, index) => (
+                    <div key={index}>
+                        <div className={`h-4 w-28 ${skeleton}`} />
+                        <div className={`mt-2 h-12 rounded-lg ${skeleton}`} />
+                    </div>
+                ))}
+                <div className="sm:col-span-2">
+                    <div className={`h-4 w-32 ${skeleton}`} />
+                    <div className={`mt-2 h-28 rounded-lg ${skeleton}`} />
+                </div>
+                <div className="sm:col-span-2">
+                    <div className={`h-4 w-36 ${skeleton}`} />
+                    <div className={`mt-2 h-28 rounded-lg ${skeleton}`} />
+                </div>
+                <div className="h-11 w-36 rounded-lg sm:col-span-2 sm:justify-self-end">
+                    <div className={`h-full rounded-lg ${skeleton}`} />
+                </div>
+            </div>
+        );
     } else if (variant === "admin-table") {
         content = (
             <div

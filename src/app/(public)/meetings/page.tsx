@@ -1,38 +1,14 @@
 import { Suspense } from "react";
 import SectionLoading from "@/components/behaviors/SectionLoading";
-import MeetingList from "@/components/meetings/MeetingsList";
 import { MeetingSearch } from "@/components/meetings/MeetingSearch";
-import Link from "next/link";
+import MeetingCreateLink from "@/components/meetings/MeetingCreateLink";
+import MeetingsWithAccess from "@/components/meetings/MeetingsWithAccess";
 import type { Metadata } from "next";
-import { connection } from "next/server";
-import { canManageMeetings, getCurrentAccount } from "@/lib/auth/access";
 
 export const metadata: Metadata = {
     title: "Meetings",
     description: "Sacrament meeting agendas and ward announcements.",
 };
-
-async function MeetingCreateLink() {
-    await connection();
-    const account = await getCurrentAccount();
-    if (!account || !canManageMeetings(account.role)) return null;
-    return (
-        <Link
-            href="/meetings/new"
-            className="mt-5 inline-block rounded-lg bg-action px-4 py-3 font-semibold text-foreground hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-            Create a meeting
-        </Link>
-    );
-}
-
-async function MeetingsWithAccess() {
-    await connection();
-    const account = await getCurrentAccount();
-    let canManage = false;
-    if (account) canManage = canManageMeetings(account.role);
-    return <MeetingList canManage={canManage} />;
-}
 
 export default function MeetingsPage() {
     return (

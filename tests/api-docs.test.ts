@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ExistingAccount } from "@/lib/db/interfaces/accounts";
 
 vi.mock("@/lib/auth/access", () => ({ getCurrentAccount: vi.fn() }));
+vi.mock("next/server", () => ({ connection: vi.fn().mockResolvedValue(undefined) }));
 vi.mock("next/navigation", () => ({
     redirect: vi.fn((path: string) => {
         throw new Error(`Redirect to ${path}`);
@@ -12,7 +13,7 @@ vi.mock("@/components/behaviors/ApiDocsClient", () => ({
 }));
 
 import { getCurrentAccount } from "@/lib/auth/access";
-import ApiDocsPage from "@/app/api-docs/page";
+import ApiDocsContent from "@/components/behaviors/ApiDocsContent";
 
 const account: ExistingAccount = {
     id: 1,
@@ -32,13 +33,13 @@ describe("API documentation access", () => {
             { ...account, role: "bishopric" as const },
         ]) {
             vi.mocked(getCurrentAccount).mockResolvedValue(actor);
-            await expect(ApiDocsPage()).rejects.toThrow("Redirect to /");
+            await expect(ApiDocsContent()).rejects.toThrow("Redirect to /");
         }
     });
 
     it("renders documentation for an admin", async () => {
         vi.mocked(getCurrentAccount).mockResolvedValue(account);
-        const page = await ApiDocsPage();
+        const page = await ApiDocsContent();
         expect(page.props.spec.openapi).toBeDefined();
     });
 });

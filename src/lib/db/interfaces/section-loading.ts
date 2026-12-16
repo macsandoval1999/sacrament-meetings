@@ -3,6 +3,7 @@ export interface SectionLoadingProps {
     variant:
         | "meetings"
         | "meeting-details"
+        | "meeting-form"
         | "search"
         | "admin-table"
         | "api-docs";

@@ -1,19 +1,12 @@
 import { Suspense } from "react";
-import MeetingForm from "@/components/meetings/MeetingForm";
-import { updateMeeting } from "@/lib/actions/meetings-actions";
-import { getMeetingById } from "@/lib/db/models/meetings-models";
-import { notFound } from "next/navigation";
-import { getAllHymns } from "@/lib/db/models/hymns-models";
+import EditMeetingForm from "@/components/meetings/EditMeetingForm";
 import type { Metadata } from "next";
-import { requireMeetingManagerPage } from "@/lib/auth/access";
-
-interface EditMeetingPageProps {
-    params: Promise<{ id: string }>;
-}
+import SectionLoading from "@/components/behaviors/SectionLoading";
+import type { MeetingPageProps } from "@/lib/db/interfaces/meetings";
 
 export async function generateMetadata({
     params,
-}: EditMeetingPageProps): Promise<Metadata> {
+}: MeetingPageProps): Promise<Metadata> {
     const { id } = await params;
     return {
         title: `Edit Meeting #${id}`,
@@ -21,33 +14,7 @@ export async function generateMetadata({
     };
 }
 
-async function EditMeetingForm({ params }: EditMeetingPageProps) {
-    await requireMeetingManagerPage();
-    const { id } = await params;
-    if (!/^\d+$/.test(id)) {
-        notFound();
-    }
-
-    const meetingId = Number(id);
-    if (
-        !Number.isSafeInteger(meetingId) ||
-        meetingId < 0 ||
-        meetingId > 2147483647
-    ) {
-        notFound();
-    }
-
-    const meeting = await getMeetingById(meetingId);
-    if (!meeting) {
-        notFound();
-    }
-
-    const action = updateMeeting.bind(null, id);
-    const hymns = await getAllHymns();
-    return <MeetingForm action={action} meeting={meeting} hymns={hymns} />;
-}
-
-export default function EditMeetingPage({ params }: EditMeetingPageProps) {
+export default function EditMeetingPage({ params }: MeetingPageProps) {
     return (
         <section>
             <h1 className="text-3xl font-semibold">Edit meeting</h1>
@@ -56,9 +23,10 @@ export default function EditMeetingPage({ params }: EditMeetingPageProps) {
             </p>
             <Suspense
                 fallback={
-                    <p role="status" className="text-muted">
-                        Loading meeting...
-                    </p>
+                    <SectionLoading
+                        label="Loading meeting form..."
+                        variant="meeting-form"
+                    />
                 }
             >
                 <EditMeetingForm params={params} />

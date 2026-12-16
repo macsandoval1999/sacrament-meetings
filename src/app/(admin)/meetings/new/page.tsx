@@ -1,20 +1,12 @@
-import MeetingForm from "@/components/meetings/MeetingForm";
-import { createMeeting } from "@/lib/actions/meetings-actions";
-import { getAllHymns } from "@/lib/db/models/hymns-models";
+import NewMeetingForm from "@/components/meetings/NewMeetingForm";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { requireMeetingManagerPage } from "@/lib/auth/access";
+import SectionLoading from "@/components/behaviors/SectionLoading";
 
 export const metadata: Metadata = {
     title: "New Meeting",
     description: "Create a new sacrament meeting agenda.",
 };
-
-async function NewMeetingForm() {
-    await requireMeetingManagerPage();
-    const hymns = await getAllHymns();
-    return <MeetingForm action={createMeeting} hymns={hymns} />;
-}
 
 export default function NewMeetingPage() {
     return (
@@ -25,9 +17,10 @@ export default function NewMeetingPage() {
             </p>
             <Suspense
                 fallback={
-                    <p role="status" className="text-muted">
-                        Loading hymns...
-                    </p>
+                    <SectionLoading
+                        label="Loading meeting form..."
+                        variant="meeting-form"
+                    />
                 }
             >
                 <NewMeetingForm />

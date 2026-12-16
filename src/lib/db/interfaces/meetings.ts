@@ -98,6 +98,10 @@ export interface MeetingFormProps {
     hymns: ExistingHymn[];
 }
 
+export interface MeetingPageProps {
+    params: Promise<{ id: string }>;
+}
+
 export interface MeetingFormFieldErrorProps {
     field: keyof NewMeetingFormSubmission;
     errors: MeetingFormErrors["errors"];

@@ -2,13 +2,14 @@ import { Suspense } from "react";
 import SectionLoading from "@/components/behaviors/SectionLoading";
 import HymnList from "@/components/admin/hymns/HymnList";
 import type { Metadata } from "next";
+import type { AdminListPageProps } from "@/lib/db/interfaces/admin";
 
 export const metadata: Metadata = {
     title: "Admin - Hymns",
     description: "Search, filter, view, edit, and delete ward hymns.",
 };
 
-export default function HymnsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default function HymnsPage({ searchParams }: AdminListPageProps) {
     return (
         <section>
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-accent">Hymnbook</p>
