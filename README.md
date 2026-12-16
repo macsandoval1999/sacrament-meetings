@@ -32,12 +32,12 @@ first admin directly in the database, then use the admin dashboard for later
 role changes. Bishopric and admins can manage meetings and view accounts;
 only admins can edit or delete other accounts. Roles are read from the database
 on each request, so role changes and deletions take effect for existing sessions.
-Hymn changes also require bishopric or admin access because hymns are shared
-with meeting agendas. Reading meetings and hymns remains public.
+Only admins can create hymns; bishopric and admins can edit or delete them.
+Reading meetings and hymns remains public.
 
-Interactive API documentation is available at `/api-docs`. Run `npm run swagdoc`
+Interactive API documentation is available to admins at `/api-docs`. Run `npm run swagdoc`
 after updating the OpenAPI comments in the API route handlers or the schemas in
-`swagger.js`. This regenerates `public/swagger.json`; the same generation also
+`swagger.js`. This regenerates `src/lib/swagger.json`; the same generation also
 runs automatically before `npm run dev` and `npm run build`.
 
 The header logo is in `public/images/ward-logo.svg`. The Open Graph preview

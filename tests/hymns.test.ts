@@ -4,6 +4,7 @@ import { jsonRequest } from "./test-utils";
 
 const authMock = vi.hoisted(() => vi.fn<() => Promise<Session | null>>());
 vi.mock("@/lib/auth/auth", () => ({ auth: authMock }));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/db/models/accounts-models", () => ({
     getAccountById: vi.fn(),
 }));
@@ -25,6 +26,7 @@ import { getAccountById } from "@/lib/db/models/accounts-models";
 import { GET, POST } from "@/app/api/hymns/route";
 import { GET as GET_ID, PUT, DELETE } from "@/app/api/hymns/[id]/route";
 import { GET as GET_PAGE } from "@/app/api/hymns/paginated/route";
+import { createAdminHymn } from "@/lib/actions/hymns-actions";
 
 const hymn = { id: 1, title: "Test Hymn" };
 const context = { params: Promise.resolve({ id: "1" }) };
@@ -36,15 +38,15 @@ function request(method: string, value: unknown) {
 beforeEach(() => {
     vi.resetAllMocks();
     authMock.mockResolvedValue({
-        user: { id: "1", username: "bishopric", role: "bishopric" },
+        user: { id: "1", username: "admin", role: "admin" },
         expires: "2100-01-01",
     });
     vi.mocked(getAccountById).mockResolvedValue({
         id: 1,
-        displayName: "Bishopric",
-        username: "bishopric",
-        email: "bishopric@example.test",
-        role: "bishopric",
+        displayName: "Admin",
+        username: "admin",
+        email: "admin@example.test",
+        role: "admin",
     });
 });
 
@@ -127,5 +129,42 @@ describe("Hymn API routes", () => {
         ).toBe(403);
         expect(models.updateHymnById).not.toHaveBeenCalled();
         expect(models.deleteHymnById).not.toHaveBeenCalled();
+    });
+
+    it("allows only admins to create hymns through the API and action", async () => {
+        const formData = new FormData();
+        formData.set("id", "1");
+        formData.set("title", hymn.title);
+        for (const role of ["member", "bishopric"] as const) {
+            vi.mocked(getAccountById).mockResolvedValue({
+                id: 1,
+                displayName: "User",
+                username: "user",
+                email: "user@example.test",
+                role,
+            });
+            expect((await POST(request("POST", hymn))).status).toBe(403);
+            expect((await createAdminHymn(formData)).success).toBe(false);
+        }
+        authMock.mockResolvedValue(null);
+        expect((await createAdminHymn(formData)).success).toBe(false);
+        expect(models.createHymn).not.toHaveBeenCalled();
+
+        authMock.mockResolvedValue({
+            user: { id: "1", username: "admin", role: "admin" },
+            expires: "2100-01-01",
+        });
+        vi.mocked(getAccountById).mockResolvedValue({
+            id: 1,
+            displayName: "Admin",
+            username: "admin",
+            email: "admin@example.test",
+            role: "admin",
+        });
+        vi.mocked(models.getHymnById).mockResolvedValue(null);
+        vi.mocked(models.getHymnByTitle).mockResolvedValue(null);
+        vi.mocked(models.createHymn).mockResolvedValue(hymn);
+        expect((await createAdminHymn(formData)).success).toBe(true);
+        expect(models.createHymn).toHaveBeenCalledWith(hymn);
     });
 });

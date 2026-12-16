@@ -2,7 +2,7 @@
 
 The API is implemented with Next.js Route Handlers. Each request is validated
 by a controller, which calls the shared database models and returns JSON.
-Interactive OpenAPI documentation is available at `/api-docs`.
+Interactive OpenAPI documentation is available to admins at `/api-docs`.
 
 ## Response envelope
 

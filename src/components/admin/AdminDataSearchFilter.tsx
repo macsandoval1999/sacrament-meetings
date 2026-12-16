@@ -2,16 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
-
-interface FilterOption {
-    value: string;
-    label: string;
-}
-
-interface SortOption {
-    value: string;
-    label: string;
-}
+import type { AdminDataSearchFilterProps } from "@/lib/db/interfaces/admin";
 
 export default function AdminDataSearchFilter({
     searchLabel,
@@ -19,13 +10,7 @@ export default function AdminDataSearchFilter({
     filterLabel,
     filterOptions,
     sortOptions,
-}: {
-    searchLabel: string;
-    searchPlaceholder: string;
-    filterLabel?: string;
-    filterOptions?: FilterOption[];
-    sortOptions: SortOption[];
-}) {
+}: AdminDataSearchFilterProps) {
     const pathname = usePathname();
     const router = useRouter();
     const searchParams = useSearchParams();

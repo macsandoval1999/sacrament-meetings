@@ -1,4 +1,4 @@
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
+import type { ExistingHymn } from "@/lib/db/interfaces/hymns";
 import type { MeetingType } from "@/lib/db/types/meetings-types";
 
 // This interface defines one speaker or talk entry in a meeting.
@@ -87,4 +87,76 @@ export interface NewMeetingFormSubmission {
 export interface MeetingFormErrors {
     message: string;
     errors: Partial<Record<keyof NewMeetingFormSubmission, string[]>>;
+}
+
+export interface MeetingFormProps {
+    action: (
+        state: MeetingFormErrors,
+        formData: FormData
+    ) => Promise<MeetingFormErrors>;
+    meeting?: NewSacramentMeeting;
+    hymns: ExistingHymn[];
+}
+
+export interface MeetingFormFieldErrorProps {
+    field: keyof NewMeetingFormSubmission;
+    errors: MeetingFormErrors["errors"];
+}
+
+export interface MeetingCardProps {
+    meeting: NewSacramentMeeting;
+    conducted?: boolean;
+    canManage: boolean;
+}
+
+export interface MeetingDetailsProps {
+    meeting: NewSacramentMeeting;
+}
+
+export interface HymnEntryProps {
+    hymn: ExistingHymn;
+}
+
+export interface DeleteMeetingButtonProps {
+    id: number;
+    date: string;
+}
+
+export interface MeetingsListProps {
+    canManage: boolean;
+}
+
+export interface MeetingPaginationProps {
+    currentPage: number;
+    totalPages: number;
+}
+
+export interface MeetingPaginationMetadata {
+    page: number;
+    limit: number;
+    totalItems: number;
+    startItem: number;
+    endItem: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+}
+
+export interface MeetingsListResult {
+    query: string;
+    page: number;
+    meetings: NewSacramentMeeting[];
+    pagination: MeetingPaginationMetadata & { totalMeetings: number };
+}
+
+export interface MeetingsListError {
+    query: string;
+    page: number;
+    message: string;
+}
+
+export interface AdminMeetingItemProps {
+    meeting: NewSacramentMeeting;
+    hymns: ExistingHymn[];
+    canEdit: boolean;
 }

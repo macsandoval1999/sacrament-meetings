@@ -3,7 +3,7 @@ import { getAllHymns } from "@/lib/db/models/hymns-models";
 import type {
     MeetingFormErrors,
     ExistingSacramentMeeting,
-} from "@/lib/interfaces/meetings";
+} from "@/lib/db/interfaces/meetings";
 
 export function isValidISODate(value: string): boolean {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {

@@ -5,6 +5,7 @@ import { getMeetingById } from "@/lib/db/models/meetings-models";
 import { notFound } from "next/navigation";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
 import type { Metadata } from "next";
+import { requireMeetingManagerPage } from "@/lib/auth/access";
 
 interface EditMeetingPageProps {
     params: Promise<{ id: string }>;
@@ -21,6 +22,7 @@ export async function generateMetadata({
 }
 
 async function EditMeetingForm({ params }: EditMeetingPageProps) {
+    await requireMeetingManagerPage();
     const { id } = await params;
     if (!/^\d+$/.test(id)) {
         notFound();

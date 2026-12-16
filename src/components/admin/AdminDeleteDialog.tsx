@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import type { AdminDeleteDialogProps } from "@/lib/db/interfaces/admin";
 
 export default function AdminDeleteDialog({
     title,
@@ -9,13 +10,7 @@ export default function AdminDeleteDialog({
     action,
     itemId,
     confirmLabel,
-}: {
-    title: string;
-    description: string;
-    action: (id: string) => Promise<{ success: boolean; message: string }>;
-    itemId: string;
-    confirmLabel: string;
-}) {
+}: AdminDeleteDialogProps) {
     const router = useRouter();
     const dialogRef = useRef<HTMLDialogElement>(null);
     const cancelRef = useRef<HTMLButtonElement>(null);

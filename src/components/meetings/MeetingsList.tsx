@@ -6,14 +6,17 @@ import { getTodayDate } from "@/lib/db/utils/helpers";
 import SectionLoading from "../behaviors/SectionLoading";
 import type {
     ApiErrorResponse,
-    PaginatedMeetingsData,
     PaginatedMeetingsResponse,
-} from "@/lib/interfaces/api-responses";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+} from "@/lib/db/interfaces/api-responses";
+import type {
+    MeetingsListError,
+    MeetingsListProps,
+    MeetingsListResult,
+} from "@/lib/db/interfaces/meetings";
 import MeetingCard from "./MeetingCard";
 import { MeetingPagination } from "./MeetingPagination";
 
-export default function MeetingsList({ canManage }: { canManage: boolean }) {
+export default function MeetingsList({ canManage }: MeetingsListProps) {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
@@ -29,17 +32,8 @@ export default function MeetingsList({ canManage }: { canManage: boolean }) {
     ) {
         page = requestedPage;
     }
-    const [result, setResult] = useState<{
-        query: string;
-        page: number;
-        meetings: NewSacramentMeeting[];
-        pagination: PaginatedMeetingsData["pagination"];
-    } | null>(null);
-    const [error, setError] = useState<{
-        query: string;
-        page: number;
-        message: string;
-    } | null>(null);
+    const [result, setResult] = useState<MeetingsListResult | null>(null);
+    const [error, setError] = useState<MeetingsListError | null>(null);
     const [today, setToday] = useState<string | null>(null);
 
     useEffect(() => {

@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import type { MeetingPaginationProps } from "@/lib/db/interfaces/meetings";
 
 export function MeetingPagination({
     currentPage,
     totalPages,
-}: {
-    currentPage: number;
-    totalPages: number;
-}) {
+}: MeetingPaginationProps) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
 

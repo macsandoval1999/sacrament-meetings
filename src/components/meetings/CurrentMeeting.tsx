@@ -9,8 +9,8 @@ import MeetingDetails from "./MeetingDetails";
 import type {
     ApiErrorResponse,
     MeetingByDateResponse,
-} from "@/lib/interfaces/api-responses";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+} from "@/lib/db/interfaces/api-responses";
+import type { NewSacramentMeeting } from "@/lib/db/interfaces/meetings";
 import SectionLoading from "../behaviors/SectionLoading";
 
 export default function CurrentMeeting() {

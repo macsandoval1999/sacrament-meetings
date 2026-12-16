@@ -1,4 +1,7 @@
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type {
+    MeetingPaginationMetadata,
+    NewSacramentMeeting,
+} from "@/lib/db/interfaces/meetings";
 
 // This interface identifies one validation problem for a specific API field.
 // It differs from ApiResponseError because it has a field name and message pair
@@ -38,17 +41,7 @@ export interface PaginatedMeetingsData {
     meetings: NewSacramentMeeting[];
     query: { query?: string };
     sort: { field: "date"; order: "desc" };
-    pagination: {
-        page: number;
-        limit: number;
-        totalItems: number;
-        startItem: number;
-        endItem: number;
-        totalPages: number;
-        hasNextPage: boolean;
-        hasPreviousPage: boolean;
-        totalMeetings: number;
-    };
+    pagination: MeetingPaginationMetadata & { totalMeetings: number };
 }
 
 // This interface defines an API response for a failed operation.

@@ -3,6 +3,7 @@ import { createMeeting } from "@/lib/actions/meetings-actions";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { requireMeetingManagerPage } from "@/lib/auth/access";
 
 export const metadata: Metadata = {
     title: "New Meeting",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 async function NewMeetingForm() {
+    await requireMeetingManagerPage();
     const hymns = await getAllHymns();
     return <MeetingForm action={createMeeting} hymns={hymns} />;
 }

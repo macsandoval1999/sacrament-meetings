@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import type { AdminDataPaginationProps } from "@/lib/db/interfaces/admin";
 
 export default function AdminDataPagination({
     page,
     totalPages,
-}: {
-    page: number;
-    totalPages: number;
-}) {
+}: AdminDataPaginationProps) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     if (totalPages <= 1) return null;

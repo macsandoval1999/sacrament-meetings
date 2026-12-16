@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MobileMenu from "./MobileMenu";
-import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { AccountNavigationProps } from "@/lib/db/interfaces/layout";
 import { signOutAction } from "@/lib/actions/accounts-actions";
 
 const links = [
@@ -20,18 +20,17 @@ const inactiveLinkStyles =
 export default function NavLinks({
     account,
     loading = false,
-}: {
-    account: ExistingAccount | null;
-    loading?: boolean;
-}) {
+}: AccountNavigationProps) {
     const pathname = usePathname();
     const visibleLinks = [...links];
     if (loading) {
         // Keep public navigation stable while account data resolves.
     } else if (account) {
         visibleLinks.push({ href: "/dashboard", label: "My account" });
-        if (account.role === "bishopric" || account.role === "admin") {
+        if (account.role === "admin") {
             visibleLinks.push({ href: "/api-docs", label: "API Docs" });
+        }
+        if (account.role === "bishopric" || account.role === "admin") {
             visibleLinks.push({ href: "/admin", label: "Admin dashboard" });
         }
     } else {

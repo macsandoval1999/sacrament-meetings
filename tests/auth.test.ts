@@ -10,7 +10,7 @@ vi.mock("@/lib/db/models/accounts-models", () => ({
 }));
 
 import { getAccountById } from "@/lib/db/models/accounts-models";
-import { getCurrentAccount } from "@/lib/auth/access";
+import { getCurrentAccount, requireMeetingManagerPage } from "@/lib/auth/access";
 
 beforeEach(() => vi.resetAllMocks());
 
@@ -38,5 +38,26 @@ describe("Current account", () => {
             .mockResolvedValueOnce(null);
         expect(await getCurrentAccount()).toEqual(demoted);
         expect(await getCurrentAccount()).toBeNull();
+    });
+
+    it("checks the current database role before allowing manager pages", async () => {
+        mocks.auth.mockResolvedValue({
+            user: { id: "1", username: "user", role: "admin" },
+            expires: "2100-01-01",
+        });
+        const account = {
+            id: 1,
+            displayName: "User",
+            username: "user",
+            email: "user@example.test",
+            role: "member" as const,
+        };
+        vi.mocked(getAccountById).mockResolvedValueOnce(account);
+        await expect(requireMeetingManagerPage()).rejects.toThrow("NEXT_REDIRECT");
+        vi.mocked(getAccountById).mockResolvedValueOnce({
+            ...account,
+            role: "bishopric",
+        });
+        expect((await requireMeetingManagerPage()).role).toBe("bishopric");
     });
 });

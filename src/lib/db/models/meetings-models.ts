@@ -1,14 +1,10 @@
+import { getDatabase } from "@/lib/db/client";
 import type {
     ExistingSacramentMeeting,
     NewSacramentMeeting,
-} from "@/lib/interfaces/meetings";
+} from "@/lib/db/interfaces/meetings";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
 import { formatMeeting } from "@/lib/db/utils/helpers";
-// We also import the neon database client for serverless database interactions. This allows us to interact with the database in a serverless environment. The way it works is by providing a lightweight client that can be used in serverless functions to query the database efficiently.
-import { neon } from "@neondatabase/serverless";
-
-// Initialize the SQL client using the Neon database URL from environment variables. This client will be used to execute queries against the database.
-const sql = neon(process.env.DATABASE_URL!);
 // Define the number of items to display per page for pagination purposes. This constant will be used when querying the database to limit the number of results returned per page.
 export const ITEMS_PER_PAGE = 6;
 
@@ -22,6 +18,7 @@ export async function getPaginatedMeetings(
 ): Promise<NewSacramentMeeting[]> {
     const searchTerm = `%${query}%`;
     const offset = (currentPage - 1) * limit;
+    const sql = getDatabase();
 
     const meetings = await sql`
         SELECT
@@ -67,6 +64,7 @@ export async function getPaginatedMeetings(
 // GET TOTAL COUNT: count meetings matching the search query.
 export async function getMeetingsCount(query: string = ""): Promise<number> {
     const searchTerm = `%${query}%`;
+    const sql = getDatabase();
     const meetings = await sql`
         SELECT COUNT(*)
         FROM sacrament_meetings
@@ -99,6 +97,7 @@ export async function getMeetingsCount(query: string = ""): Promise<number> {
 export async function getMeetingById(
     id: number
 ): Promise<NewSacramentMeeting | null> {
+    const sql = getDatabase();
     const meeting = await sql`
         SELECT
             id, to_char(date, 'YYYY-MM-DD') AS "date",
@@ -123,6 +122,7 @@ export async function getMeetingById(
 export async function getMeetingByDate(
     date: string
 ): Promise<NewSacramentMeeting | null> {
+    const sql = getDatabase();
     const meeting = await sql`
         SELECT
             id, to_char(date, 'YYYY-MM-DD') AS "date",
@@ -146,6 +146,7 @@ export async function getMeetingByDate(
 export async function createMeeting(
     meeting: Omit<ExistingSacramentMeeting, "id">
 ): Promise<NewSacramentMeeting> {
+    const sql = getDatabase();
     const created = await sql`
         INSERT INTO sacrament_meetings (
             date, meeting_type, presiding, conducting, announcements,
@@ -188,6 +189,7 @@ export async function updateMeeting(
     id: number,
     meeting: Omit<ExistingSacramentMeeting, "id">
 ): Promise<NewSacramentMeeting | null> {
+    const sql = getDatabase();
     const updated = await sql`
         UPDATE sacrament_meetings
         SET
@@ -220,6 +222,7 @@ export async function deleteMeeting(
     if (!meeting) {
         return null;
     }
+    const sql = getDatabase();
     const deleted = await sql`
         DELETE FROM sacrament_meetings
         WHERE id = ${id}

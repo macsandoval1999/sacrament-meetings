@@ -1,13 +1,10 @@
-import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { UserCardProps } from "@/lib/db/interfaces/accounts";
 import AdminAccountOptions from "../AdminAccountOptions";
 
 export default function UserCard({
     account,
     canEdit,
-}: {
-    account: ExistingAccount;
-    canEdit: boolean;
-}) {
+}: UserCardProps) {
     return (
         <article className="rounded-xl border border-border bg-surface p-5 shadow-sm">
             <div className="flex items-start justify-between gap-4">

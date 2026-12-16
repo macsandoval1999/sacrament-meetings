@@ -1,46 +1,36 @@
 "use client";
 
-import { useRef, useState, type SubmitEvent } from "react";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type { AdminMeetingItemProps } from "@/lib/db/interfaces/meetings";
 import AdminDeleteDialog from "../AdminDeleteDialog";
 import {
     deleteAdminMeeting,
     updateAdminMeeting,
 } from "@/lib/actions/meetings-actions";
+import { useMutationForm } from "@/components/behaviors/useMutationForm";
 
 export default function AdminMeetingOptions({
     meeting,
     hymns,
     canEdit,
-}: {
-    meeting: NewSacramentMeeting;
-    hymns: ExistingHymn[];
-    canEdit: boolean;
-}) {
+}: AdminMeetingItemProps) {
     const router = useRouter();
     const viewRef = useRef<HTMLDialogElement>(null);
     const editRef = useRef<HTMLDialogElement>(null);
-    const [message, setMessage] = useState("");
+    const { formAction, pending, message, onReset, clearMessage } = useMutationForm(
+        (formData) => updateAdminMeeting(String(meeting.id), formData),
+        () => {
+            close(editRef.current);
+            router.refresh();
+        }
+    );
 
     function open(dialog: HTMLDialogElement | null) {
         if (dialog) dialog.showModal();
     }
     function close(dialog: HTMLDialogElement | null) {
         if (dialog) dialog.close();
-    }
-
-    async function update(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        const result = await updateAdminMeeting(String(meeting.id), form);
-        if (!result.success) {
-            setMessage(result.message);
-            return;
-        }
-        close(editRef.current);
-        router.refresh();
     }
 
     const hymnOptions = hymns.map((hymn) => (
@@ -61,7 +51,10 @@ export default function AdminMeetingOptions({
             {canEdit && (
                 <button
                     type="button"
-                    onClick={() => open(editRef.current)}
+                    onClick={() => {
+                        clearMessage();
+                        open(editRef.current);
+                    }}
                     className="font-semibold text-accent underline underline-offset-4 hover:text-accent-dark"
                 >
                     Edit
@@ -146,7 +139,8 @@ export default function AdminMeetingOptions({
                 >
                     <h2 className="text-2xl font-semibold">Edit meeting</h2>
                     <form
-                        onSubmit={update}
+                        action={formAction}
+                        onReset={onReset}
                         className="mt-5 grid gap-4 sm:grid-cols-2"
                     >
                         <label className="text-sm font-semibold">
@@ -325,6 +319,7 @@ export default function AdminMeetingOptions({
                             </button>
                             <button
                                 type="submit"
+                                disabled={pending}
                                 className="rounded-lg bg-action px-4 py-3 font-semibold hover:bg-action-hover"
                             >
                                 Save changes

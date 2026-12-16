@@ -1,4 +1,4 @@
-import { neon } from "@neondatabase/serverless";
+import { getDatabase } from "@/lib/db/client";
 import bcrypt from "bcryptjs";
 import {
     accountSchema,
@@ -12,14 +12,8 @@ import type {
     NewAccount,
     UpdateExistingAccountSubmission,
     AdminUpdateExistingAccountSubmission,
-} from "@/lib/interfaces/accounts";
-
-function getDatabase() {
-    if (!process.env.DATABASE_URL) {
-        throw new Error("DATABASE_URL is not configured.");
-    }
-    return neon(process.env.DATABASE_URL);
-}
+} from "@/lib/db/interfaces/accounts";
+import type { AccountRole } from "@/lib/db/types/accounts-types";
 
 export async function getAccountById(
     id: number
@@ -55,14 +49,15 @@ export async function getAccountByIdentifier(identifier: string) {
 }
 
 export async function createAccount(
-    input: NewAccount
+    input: NewAccount,
+    role: AccountRole = "member"
 ): Promise<ExistingAccount> {
     const account = registerAccountSchema.parse(input);
     const passwordHash = await bcrypt.hash(account.password, 12);
     const sql = getDatabase();
     const rows = await sql`
-        INSERT INTO accounts (display_name, username, email, password_hash)
-        VALUES (${account.displayName}, ${account.username}, ${account.email}, ${passwordHash})
+        INSERT INTO accounts (display_name, username, email, password_hash, role)
+        VALUES (${account.displayName}, ${account.username}, ${account.email}, ${passwordHash}, ${role})
         RETURNING id, display_name AS "displayName", username, email, role
     `;
     return accountSchema.parse(rows[0]);

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { AdminDataTableProps } from "@/lib/db/interfaces/admin";
 
 export default function AdminDataTable({
     columns,
@@ -10,17 +10,7 @@ export default function AdminDataTable({
     endItem = 0,
     totalItems = 0,
     itemLabel = "records",
-}: {
-    columns: string[];
-    children: ReactNode;
-    mobileChildren?: ReactNode;
-    empty: boolean;
-    emptyText?: string;
-    startItem?: number;
-    endItem?: number;
-    totalItems?: number;
-    itemLabel?: string;
-}) {
+}: AdminDataTableProps) {
     return (
         <div className="mt-6">
             <p className="mb-4 text-sm text-muted" role="status">

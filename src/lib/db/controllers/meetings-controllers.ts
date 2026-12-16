@@ -26,15 +26,7 @@ import {
     parseMeetingId,
     validateMeetingHymns,
 } from "@/lib/db/utils/meetings-validation";
-
-async function doesDateExist(date: string): Promise<boolean> {
-    const meeting = await getMeetingByDate(date);
-    if (!meeting) {
-        return false;
-    }
-
-    return true;
-}
+import { getPaginationMetadata, getPaginationParams } from "@/lib/db/utils/pagination";
 
 export async function getMeetings(request: Request) {
     try {
@@ -65,49 +57,11 @@ export async function getMeetings(request: Request) {
             );
         }
 
-        const pageParam = searchParams.get("page");
-        let page = 1;
-        if (pageParam !== null) {
-            page = Number(pageParam);
+        const pagination = getPaginationParams(searchParams, ITEMS_PER_PAGE);
+        if (pagination.response) {
+            return pagination.response;
         }
-        if (
-            pageParam !== null &&
-            (!/^\d+$/.test(pageParam) ||
-                !Number.isSafeInteger(page) ||
-                page < 1)
-        ) {
-            return getErrorResponse(
-                "INVALID_PAGE",
-                "Page must be a positive whole number.",
-                400
-            );
-        }
-
-        const limitParam = searchParams.get("limit");
-        let limit = ITEMS_PER_PAGE;
-        if (limitParam !== null) {
-            limit = Number(limitParam);
-        }
-        if (
-            limitParam !== null &&
-            (!/^\d+$/.test(limitParam) ||
-                !Number.isSafeInteger(limit) ||
-                limit < 1 ||
-                limit > 50)
-        ) {
-            return getErrorResponse(
-                "INVALID_LIMIT",
-                "Limit must be a whole number between 1 and 50.",
-                400
-            );
-        }
-        if (!Number.isSafeInteger((page - 1) * limit)) {
-            return getErrorResponse(
-                "INVALID_PAGE",
-                "Page number is too large for the requested limit.",
-                400
-            );
-        }
+        const { page, limit } = pagination;
 
         const query = searchParams.get("query") ?? "";
         let totalMeetingsPromise: Promise<number | null> =
@@ -120,13 +74,6 @@ export async function getMeetings(request: Request) {
             getMeetingsCount(query),
             totalMeetingsPromise,
         ]);
-        const totalPages = Math.ceil(totalItems / limit);
-        let startItem = 0;
-        let endItem = 0;
-        if (meetings.length > 0) {
-            startItem = (page - 1) * limit + 1;
-            endItem = startItem + meetings.length - 1;
-        }
         let message = "No meetings found for the requested page and search.";
         if (meetings.length > 0) {
             message = "Meetings retrieved successfully.";
@@ -145,14 +92,7 @@ export async function getMeetings(request: Request) {
             query: queryFilter,
             sort: { field: "date", order: "desc" },
             pagination: {
-                page,
-                limit,
-                totalItems,
-                startItem,
-                endItem,
-                totalPages,
-                hasNextPage: page < totalPages,
-                hasPreviousPage: page > 1,
+                ...getPaginationMetadata(page, limit, totalItems, meetings.length),
                 totalMeetings: totalMeetingCount,
             },
         });
@@ -231,7 +171,7 @@ export async function createMeeting(request: Request) {
                 )
             );
         }
-        if (await doesDateExist(parsed.data.date)) {
+        if (await getMeetingByDate(parsed.data.date)) {
             return getErrorResponse(
                 "MEETING_DATE_EXISTS",
                 "A meeting already exists for this date.",

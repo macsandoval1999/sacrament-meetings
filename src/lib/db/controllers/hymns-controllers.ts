@@ -4,7 +4,7 @@ import {
     readJsonBody,
 } from "@/lib/db/utils/helpers";
 import { isDuplicateError } from "@/lib/db/utils/validate";
-import { managerAccessError } from "@/lib/auth/access";
+import { adminAccessError, managerAccessError } from "@/lib/auth/access";
 import {
     createHymn as addHymn,
     deleteHymnById as removeHymnById,
@@ -18,6 +18,7 @@ import {
 } from "../models/hymns-models";
 import { HymnSchema } from "../models/schemas/hymns-schemas";
 import { parseHymnId } from "@/lib/db/utils/hymns-validation";
+import { getPaginationMetadata, getPaginationParams } from "@/lib/db/utils/pagination";
 
 export async function getAllHymns(request: Request) {
     try {
@@ -96,49 +97,11 @@ export async function getAllHymns(request: Request) {
 export async function getAllPaginatedHymns(request: Request) {
     const { searchParams } = new URL(request.url);
     try {
-        const pageParam = searchParams.get("page");
-        let page = 1;
-        if (pageParam !== null) {
-            page = Number(pageParam);
+        const pagination = getPaginationParams(searchParams, ITEMS_PER_PAGE);
+        if (pagination.response) {
+            return pagination.response;
         }
-        if (
-            pageParam !== null &&
-            (!/^\d+$/.test(pageParam) ||
-                !Number.isSafeInteger(page) ||
-                page < 1)
-        ) {
-            return getErrorResponse(
-                "INVALID_PAGE",
-                "Page must be a positive whole number.",
-                400
-            );
-        }
-
-        const limitParam = searchParams.get("limit");
-        let limit = ITEMS_PER_PAGE;
-        if (limitParam !== null) {
-            limit = Number(limitParam);
-        }
-        if (
-            limitParam !== null &&
-            (!/^\d+$/.test(limitParam) ||
-                !Number.isSafeInteger(limit) ||
-                limit < 1 ||
-                limit > 50)
-        ) {
-            return getErrorResponse(
-                "INVALID_LIMIT",
-                "Limit must be a whole number between 1 and 50.",
-                400
-            );
-        }
-        if (!Number.isSafeInteger((page - 1) * limit)) {
-            return getErrorResponse(
-                "INVALID_PAGE",
-                "Page number is too large for the requested limit.",
-                400
-            );
-        }
+        const { page, limit } = pagination;
 
         const query = searchParams.get("query") ?? "";
         let totalHymnsPromise: Promise<number | null> = Promise.resolve(null);
@@ -150,13 +113,6 @@ export async function getAllPaginatedHymns(request: Request) {
             getHymnsCount(query),
             totalHymnsPromise,
         ]);
-        const totalPages = Math.ceil(totalItems / limit);
-        let startItem = 0;
-        let endItem = 0;
-        if (hymns.length > 0) {
-            startItem = (page - 1) * limit + 1;
-            endItem = startItem + hymns.length - 1;
-        }
         let message = "No hymns found for the requested page and search.";
         if (hymns.length > 0) {
             message = "Hymns retrieved successfully.";
@@ -175,14 +131,7 @@ export async function getAllPaginatedHymns(request: Request) {
             query: queryFilter,
             sort: { field: "id", order: "asc" },
             pagination: {
-                page,
-                limit,
-                totalItems,
-                startItem,
-                endItem,
-                totalPages,
-                hasNextPage: page < totalPages,
-                hasPreviousPage: page > 1,
+                ...getPaginationMetadata(page, limit, totalItems, hymns.length),
                 totalHymns: totalHymnCount,
             },
         });
@@ -230,7 +179,7 @@ export async function getHymnById(
 
 export async function createHymn(request: Request) {
     try {
-        const accessError = await managerAccessError();
+        const accessError = await adminAccessError();
         if (accessError) return accessError;
         const body = await readJsonBody(request);
         if ("response" in body) {

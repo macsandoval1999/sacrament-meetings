@@ -89,6 +89,16 @@ export interface AccountFormProps {
     account?: ExistingAccount;
 }
 
+export interface AdminAccountOptionsProps {
+    account: ExistingAccount;
+    canEdit: boolean;
+}
+
+export interface UserCardProps {
+    account: ExistingAccount;
+    canEdit: boolean;
+}
+
 // This interface defines the serializable result returned by account mutation actions.
 // It differs from AccountFormErrors because it reports success and one message,
 // rather than general form state and per-field validation errors.

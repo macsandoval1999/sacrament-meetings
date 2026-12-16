@@ -6,15 +6,12 @@ import { Suspense, useEffect, useState } from "react";
 import { wardName } from "@/lib/db/utils/helpers";
 import NavLinks from "./NavLinks";
 import CurrentDate from "../behaviors/CurrentDate";
-import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { AccountNavigationProps } from "@/lib/db/interfaces/layout";
 
 export default function Header({
     account,
     loading = false,
-}: {
-    account: ExistingAccount | null;
-    loading?: boolean;
-}) {
+}: AccountNavigationProps) {
     const [isHidden, setIsHidden] = useState(false);
 
     useEffect(() => {

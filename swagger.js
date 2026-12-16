@@ -359,8 +359,8 @@ async function generateDocumentation() {
 
     process.chdir(__dirname);
     const spec = swaggerJsdoc(options);
-    writeFileSync(join(__dirname, "public", "swagger.json"), `${JSON.stringify(spec, null, 2)}\n`);
-    console.log("Swagger documentation generated at public/swagger.json.");
+    writeFileSync(join(__dirname, "src", "lib", "swagger.json"), `${JSON.stringify(spec, null, 2)}\n`);
+    console.log("Swagger documentation generated at src/lib/swagger.json.");
 }
 
 generateDocumentation().catch((error) => {

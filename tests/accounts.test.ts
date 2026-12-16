@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { ExistingAccount } from "@/lib/db/interfaces/accounts";
 import { jsonRequest } from "./test-utils";
 
 vi.mock("next/server", async (importOriginal) => {
     const actual = await importOriginal<typeof import("next/server")>();
     return { ...actual, connection: vi.fn().mockResolvedValue(undefined) };
 });
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("@/lib/auth/auth", () => ({ signIn: vi.fn(), signOut: vi.fn() }));
 
 vi.mock("@/lib/auth/access", () => ({
     getCurrentAccount: vi.fn(),
@@ -31,6 +33,11 @@ import {
     DELETE as deleteAccount,
 } from "@/app/api/accounts/[id]/route";
 import { GET as getMe, PUT as updateMe } from "@/app/api/me/account/route";
+import {
+    createAdminAccount,
+    registerAccount,
+    updateOwnAccount,
+} from "@/lib/actions/accounts-actions";
 
 const member: ExistingAccount = {
     id: 1,
@@ -117,6 +124,38 @@ describe("Account authorization API", () => {
             vi.mocked(getCurrentAccount).mockResolvedValue(actor);
             expect((await listAccounts()).status).toBe(200);
         }
+    });
+
+    describe("Account form actions", () => {
+        function form(values: Record<string, string>) {
+            const data = new FormData();
+            for (const [key, value] of Object.entries(values)) data.set(key, value);
+            return data;
+        }
+
+        it("registers members without accepting a role", async () => {
+            vi.mocked(models.createAccount).mockResolvedValue(member);
+            expect((await registerAccount(form({ ...data, role: "admin" }))).success).toBe(true);
+            expect(models.createAccount).toHaveBeenCalledWith(data);
+        });
+
+        it("requires authentication and updates only the current profile", async () => {
+            vi.mocked(getCurrentAccount).mockResolvedValueOnce(null).mockResolvedValueOnce(member);
+            expect((await updateOwnAccount(form(data))).success).toBe(false);
+            vi.mocked(models.updateProfile).mockResolvedValue(member);
+            expect((await updateOwnAccount(form({ ...data, role: "admin" }))).success).toBe(true);
+            expect(models.updateProfile).toHaveBeenCalledWith(member.id, data);
+        });
+
+        it("restricts administrative creation and writes the role atomically", async () => {
+            const input = form({ ...data, role: "bishopric" });
+            vi.mocked(getCurrentAccount).mockResolvedValueOnce(bishopric).mockResolvedValueOnce(admin);
+            expect((await createAdminAccount(input)).success).toBe(false);
+            expect(models.createAccount).not.toHaveBeenCalled();
+            vi.mocked(models.createAccount).mockResolvedValue(bishopric);
+            expect((await createAdminAccount(input)).success).toBe(true);
+            expect(models.createAccount).toHaveBeenCalledWith(data, "bishopric");
+        });
     });
 
     it("lets bishopric read others but only admins update or delete them", async () => {

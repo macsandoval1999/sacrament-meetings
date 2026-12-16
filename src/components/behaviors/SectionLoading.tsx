@@ -1,14 +1,5 @@
 import type { ReactNode } from "react";
-
-interface SectionLoadingProps {
-    label: string;
-    variant:
-        | "meetings"
-        | "meeting-details"
-        | "search"
-        | "admin-table"
-        | "api-docs";
-}
+import type { SectionLoadingProps } from "@/lib/db/interfaces/section-loading";
 
 const skeleton = "motion-safe:animate-pulse bg-border";
 

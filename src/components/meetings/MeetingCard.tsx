@@ -1,17 +1,13 @@
 import Link from "next/link";
 import { formatMeetingDate } from "@/lib/db/utils/helpers";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type { MeetingCardProps } from "@/lib/db/interfaces/meetings";
 import DeleteMeetingButton from "./DeleteMeetingButton";
 
 export default function MeetingCard({
     meeting,
     conducted = false,
     canManage,
-}: {
-    meeting: NewSacramentMeeting;
-    conducted?: boolean;
-    canManage: boolean;
-}) {
+}: MeetingCardProps) {
     const meetingDate = formatMeetingDate(meeting.date);
     let editControl = (
         <Link

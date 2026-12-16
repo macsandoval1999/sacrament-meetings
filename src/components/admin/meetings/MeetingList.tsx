@@ -1,9 +1,10 @@
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type { NewSacramentMeeting } from "@/lib/db/interfaces/meetings";
+import type { AdminListPageProps } from "@/lib/db/interfaces/admin";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getPaginatedMeetings } from "@/lib/db/models/meetings-models";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
-import { getCurrentAccount } from "@/lib/auth/access";
+import { requireMeetingManagerPage } from "@/lib/auth/access";
 import AdminDataSearchFilter from "../AdminDataSearchFilter";
 import AdminDataPagination from "../AdminDataPagination";
 import AdminDataTable from "../AdminDataTable";
@@ -14,18 +15,30 @@ const ITEMS_PER_PAGE = 10;
 
 export default async function MeetingList({
     searchParams,
-}: {
-    searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+}: AdminListPageProps) {
     await connection();
     const params = await searchParams;
-    const query = typeof params.query === "string" ? params.query.trim() : "";
-    const filter = typeof params.filter === "string" ? params.filter : "";
-    const sort = typeof params.sort === "string" ? params.sort : "date-desc";
-    const pageParam = typeof params.page === "string" ? Number(params.page) : 1;
-    const page =
-        Number.isSafeInteger(pageParam) && pageParam > 0 ? pageParam : 1;
-    const current = await getCurrentAccount();
+    let query = "";
+    if (typeof params.query === "string") {
+        query = params.query.trim();
+    }
+    let filter = "";
+    if (typeof params.filter === "string") {
+        filter = params.filter;
+    }
+    let sort = "date-desc";
+    if (typeof params.sort === "string") {
+        sort = params.sort;
+    }
+    let pageParam = 1;
+    if (typeof params.page === "string") {
+        pageParam = Number(params.page);
+    }
+    let page = 1;
+    if (Number.isSafeInteger(pageParam) && pageParam > 0) {
+        page = pageParam;
+    }
+    const current = await requireMeetingManagerPage();
     const hymns = await getAllHymns();
     let meetings = await getPaginatedMeetings(query, 1, 1000);
 
@@ -58,8 +71,25 @@ export default async function MeetingList({
         safePage * ITEMS_PER_PAGE
     );
     const start = (safePage - 1) * ITEMS_PER_PAGE;
-    const startItem = rows.length > 0 ? start + 1 : 0;
-    const endItem = rows.length > 0 ? startItem + rows.length - 1 : 0;
+    let startItem = 0;
+    if (rows.length > 0) {
+        startItem = start + 1;
+    }
+    let endItem = 0;
+    if (rows.length > 0) {
+        endItem = startItem + rows.length - 1;
+    }
+    let createButton = null;
+    if (current?.role === "bishopric" || current?.role === "admin") {
+        createButton = (
+            <Link
+                href="/meetings/new"
+                className="min-h-11 rounded-lg bg-action px-4 py-3 font-semibold hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+                Create meeting
+            </Link>
+        );
+    }
 
     return (
         <div>
@@ -90,12 +120,7 @@ export default async function MeetingList({
                         ]}
                     />
                 </div>
-                <Link
-                    href="/meetings/new"
-                    className="min-h-11 rounded-lg bg-action px-4 py-3 font-semibold hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                    Create meeting
-                </Link>
+                {createButton}
             </div>
             <AdminDataTable
                 columns={["Date", "Type", "Presiding", "Conducting", "Actions"]}

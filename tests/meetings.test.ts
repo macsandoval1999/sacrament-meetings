@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ExistingAccount } from "@/lib/interfaces/accounts";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type { ExistingAccount } from "@/lib/db/interfaces/accounts";
+import type { NewSacramentMeeting } from "@/lib/db/interfaces/meetings";
 import type { Session } from "next-auth";
 import { jsonRequest } from "./test-utils";
 

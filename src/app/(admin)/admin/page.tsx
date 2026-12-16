@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { getAccounts } from "@/lib/db/models/accounts-models";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
 import { getMeetingsCount } from "@/lib/db/models/meetings-models";
+import { requireMeetingManagerPage } from "@/lib/auth/access";
 
 export const metadata: Metadata = {
     title: "Admin Dashboard",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 
 async function AdminOverview() {
     await connection();
+    await requireMeetingManagerPage();
     const [accounts, hymns, meetingCount] = await Promise.all([
         getAccounts(),
         getAllHymns(),

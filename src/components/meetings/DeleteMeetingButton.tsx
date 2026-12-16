@@ -8,14 +8,12 @@
 import { useRef } from "react";
 import { deleteMeeting } from "@/lib/actions/meetings-actions";
 import { formatMeetingDate } from "@/lib/db/utils/helpers";
+import type { DeleteMeetingButtonProps } from "@/lib/db/interfaces/meetings";
 
 export default function DeleteMeetingButton({
     id,
     date,
-}: {
-    id: number;
-    date: string;
-}) {
+}: DeleteMeetingButtonProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const cancelButtonRef = useRef<HTMLButtonElement>(null);
     const meetingDate = formatMeetingDate(date);

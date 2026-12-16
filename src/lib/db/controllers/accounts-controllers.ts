@@ -3,8 +3,9 @@ import {
     getErrorResponse,
     readJsonBody,
 } from "@/lib/db/utils/helpers";
+import { accountError } from "@/lib/db/utils/accounts-helpers";
 import { getCurrentAccount, canManageMeetings } from "@/lib/auth/access";
-import { isDuplicateError, parseWholeNumber } from "@/lib/db/utils/validate";
+import { parseWholeNumber } from "@/lib/db/utils/validate";
 import {
     registerAccountSchema,
     updateAccountSchema,
@@ -18,31 +19,6 @@ import {
     updateAccount,
     updateProfile,
 } from "../models/accounts-models";
-
-type RouteContext = { params: Promise<{ id: string }> };
-
-function accountError(error: unknown) {
-    if (isDuplicateError(error, "accounts_email_unique")) {
-        return getErrorResponse(
-            "DUPLICATE_EMAIL",
-            "That email is already in use.",
-            409
-        );
-    }
-    if (isDuplicateError(error, "accounts_username_unique")) {
-        return getErrorResponse(
-            "DUPLICATE_USERNAME",
-            "That username is already in use.",
-            409
-        );
-    }
-    console.error("Account operation failed:", error);
-    return getErrorResponse(
-        "INTERNAL_SERVER_ERROR",
-        "The account operation failed.",
-        500
-    );
-}
 
 export async function register(request: Request) {
     try {
@@ -151,7 +127,10 @@ export async function updateMe(request: Request) {
     }
 }
 
-export async function getAccount(_request: Request, { params }: RouteContext) {
+export async function getAccount(
+    _request: Request,
+    { params }: { params: Promise<{ id: string }> }
+) {
     try {
         const current = await getCurrentAccount();
         if (!current)
@@ -189,7 +168,7 @@ export async function getAccount(_request: Request, { params }: RouteContext) {
 
 export async function replaceAccount(
     request: Request,
-    { params }: RouteContext
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const current = await getCurrentAccount();
@@ -236,7 +215,7 @@ export async function replaceAccount(
 
 export async function removeAccount(
     _request: Request,
-    { params }: RouteContext
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const current = await getCurrentAccount();

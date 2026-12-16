@@ -1,9 +1,11 @@
 import { formatMeetingDate } from "@/lib/db/utils/helpers";
 import type { ReactNode } from "react";
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type {
+    MeetingDetailsProps,
+    HymnEntryProps,
+} from "@/lib/db/interfaces/meetings";
 
-function HymnEntry({ hymn }: { hymn: ExistingHymn }) {
+function HymnEntry({ hymn }: HymnEntryProps) {
     return (
         <>
             {hymn.title} <span className="text-muted">(#{hymn.id})</span>
@@ -13,9 +15,7 @@ function HymnEntry({ hymn }: { hymn: ExistingHymn }) {
 
 export default function MeetingDetails({
     meeting,
-}: {
-    meeting: NewSacramentMeeting;
-}) {
+}: MeetingDetailsProps) {
     let announcementsContent = (
         <p className="mt-4 text-sm text-muted">No announcements.</p>
     );

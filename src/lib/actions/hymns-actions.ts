@@ -1,16 +1,69 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireMeetingManager } from "@/lib/auth/access";
+import { getCurrentAccount, requireMeetingManager } from "@/lib/auth/access";
 import {
     deleteHymnById,
+    createHymn,
     getHymnById,
     getHymnByTitle,
     updateHymnById,
 } from "@/lib/db/models/hymns-models";
 import { HymnSchema } from "@/lib/db/models/schemas/hymns-schemas";
 import { isDuplicateError, parseWholeNumber } from "@/lib/db/utils/validate";
-import type { AdminHymnActionResult } from "@/lib/interfaces/hymns";
+import type { AdminHymnActionResult } from "@/lib/db/interfaces/hymns";
+
+export async function createAdminHymn(
+    formData: FormData
+): Promise<AdminHymnActionResult> {
+    const current = await getCurrentAccount();
+    if (!current) {
+        return { success: false, message: "Authentication is required." };
+    }
+    if (current.role !== "admin") {
+        return { success: false, message: "Admin access is required." };
+    }
+    const hymnId = parseWholeNumber(String(formData.get("id") ?? ""), 1, 2147483647);
+    if (hymnId === null) {
+        return { success: false, message: "The hymn number is invalid." };
+    }
+    const parsed = HymnSchema.safeParse({
+        id: hymnId,
+        title: formData.get("title"),
+    });
+    if (!parsed.success) {
+        return { success: false, message: "The hymn data is invalid." };
+    }
+    try {
+        const existingId = await getHymnById(hymnId);
+        if (existingId) {
+            return {
+                success: false,
+                message: "A hymn already uses that number.",
+            };
+        }
+        const existingTitle = await getHymnByTitle(parsed.data.title);
+        if (existingTitle) {
+            return {
+                success: false,
+                message: "A hymn already uses that title.",
+            };
+        }
+        await createHymn(parsed.data);
+        revalidatePath("/admin", "layout");
+        revalidatePath("/meetings", "layout");
+        return { success: true, message: "Hymn created successfully." };
+    } catch (error) {
+        if (isDuplicateError(error)) {
+            return {
+                success: false,
+                message: "A hymn already uses that number or title.",
+            };
+        }
+        console.error("Failed to create hymn:", error);
+        return { success: false, message: "Unable to create the hymn." };
+    }
+}
 
 export async function updateAdminHymn(
     id: string,

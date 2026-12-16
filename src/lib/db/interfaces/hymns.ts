@@ -18,6 +18,11 @@ export interface ExistingHymn {
     title: string;
 }
 
+export interface HymnAdminItemProps {
+    hymn: ExistingHymn;
+    canEdit: boolean;
+}
+
 // This interface defines raw string values collected by a hymn form.
 // HTML form controls provide string values, so the ID differs from NewHymn,
 // which uses a validated number for API and database operations.

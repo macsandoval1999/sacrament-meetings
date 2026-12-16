@@ -1,13 +1,10 @@
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
+import type { HymnAdminItemProps } from "@/lib/db/interfaces/hymns";
 import HymnAdminControls from "./HymnAdminControls";
 
 export default function HymnCard({
     hymn,
     canEdit,
-}: {
-    hymn: ExistingHymn;
-    canEdit: boolean;
-}) {
+}: HymnAdminItemProps) {
     return (
         <article className="rounded-xl border border-border bg-surface p-5 shadow-sm">
             <div className="flex items-start justify-between gap-4">

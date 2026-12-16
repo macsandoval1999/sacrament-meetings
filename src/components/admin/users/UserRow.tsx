@@ -1,13 +1,10 @@
-import type { ExistingAccount } from "@/lib/interfaces/accounts";
+import type { UserCardProps } from "@/lib/db/interfaces/accounts";
 import AdminAccountOptions from "../AdminAccountOptions";
 
 export default function UserRow({
     account,
     canEdit,
-}: {
-    account: ExistingAccount;
-    canEdit: boolean;
-}) {
+}: UserCardProps) {
     return (
         <tr className="border-t border-border bg-surface transition-colors hover:bg-background">
             <td className="px-4 py-4 font-semibold">{account.displayName}</td>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { normalizeHymnTitle } from "@/lib/db/utils/hymns-validation";
-import type { NewHymn } from "@/lib/interfaces/hymns";
+import type { NewHymn } from "@/lib/db/interfaces/hymns";
 
 export const HymnSchema = z
     .object({

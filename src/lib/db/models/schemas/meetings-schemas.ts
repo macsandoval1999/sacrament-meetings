@@ -6,7 +6,7 @@ import type {
     MeetingFormErrors,
     NewSacramentMeeting,
     SpeakerItem,
-} from "@/lib/interfaces/meetings";
+} from "@/lib/db/interfaces/meetings";
 
 /***** Constants *****/
 const MEETING_TYPES = [

@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import "swagger-ui-react/swagger-ui.css";
-import swaggerSpec from "../../../public/swagger.json";
 import SectionLoading from "@/components/behaviors/SectionLoading";
+import type { ApiDocsClientProps } from "@/lib/db/interfaces/api-docs";
 
 const SwaggerUI = dynamic(() => import("swagger-ui-react"), {
     ssr: false,
@@ -15,10 +15,10 @@ const SwaggerUI = dynamic(() => import("swagger-ui-react"), {
     ),
 });
 
-export default function ApiDocsClient() {
+export default function ApiDocsClient({ spec }: ApiDocsClientProps) {
     return (
         <div className="rounded-xl bg-white p-4 text-slate-900 [color-scheme:light] sm:p-6">
-            <SwaggerUI spec={swaggerSpec} />
+            <SwaggerUI spec={spec} />
         </div>
     );
 }

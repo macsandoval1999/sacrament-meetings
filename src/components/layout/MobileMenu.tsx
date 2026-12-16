@@ -7,7 +7,7 @@
 // useState is used to manage the open/closed state of the mobile menu.
 import { useEffect, useRef, useState } from "react";
 // ReactNode is used to type the children prop of the MobileMenu component. ReactNode represents any valid React child, such as elements, strings, numbers, or fragments. It is useful for typing components that accept arbitrary children.
-import type { ReactNode } from "react";
+import type { MobileMenuProps } from "@/lib/db/interfaces/layout";
 
 
 
@@ -23,7 +23,7 @@ const closedMenuStyles = "invisible pointer-events-none -translate-y-2 opacity-0
 // MobileMenu component handles the rendering and behavior of the mobile navigation menu. It manages the open/closed state and ensures accessibility and proper interaction handling. MobileMenu takes in a children prop, which represents the content to be rendered inside the menu, and must return a React element containing the menu structure.
 // The component also sets up event listeners to close the menu when clicking outside, pressing Escape, focusing outside, scrolling, or changing breakpoints, and cleans up these listeners when the menu is closed.
 // This function depends on the isOpen state, as shown at the end of the useEffect hook [isOpen], to determine whether to set up or remove event listeners for handling menu interactions.
-export default function MobileMenu({ children }: { children: ReactNode }) {
+export default function MobileMenu({ children }: MobileMenuProps) {
     //Setup
     // define the isOpen state, with a default value of false (menu is initially closed). setIsOpen is used to update this state based on user interactions.
     const [isOpen, setIsOpen] = useState(false);

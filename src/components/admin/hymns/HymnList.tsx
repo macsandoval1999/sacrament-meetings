@@ -1,32 +1,43 @@
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
+import type { ExistingHymn } from "@/lib/db/interfaces/hymns";
+import type { AdminListPageProps } from "@/lib/db/interfaces/admin";
 import { connection } from "next/server";
 import { getAllHymns } from "@/lib/db/models/hymns-models";
-import { getCurrentAccount } from "@/lib/auth/access";
+import { requireMeetingManagerPage } from "@/lib/auth/access";
 import AdminToolbar from "../AdminDataSearchFilter";
 import AdminPagination from "../AdminDataPagination";
 import AdminTable from "../AdminDataTable";
 import HymnRow from "./HymnRow";
 import HymnCard from "./HymnCard";
+import CreateHymnButton from "./CreateHymnButton";
 
 const ITEMS_PER_PAGE = 10;
 
 export default async function HymnList({
     searchParams,
-}: {
-    searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+}: AdminListPageProps) {
     await connection();
     const params = await searchParams;
-    const query =
-        typeof params.query === "string"
-            ? params.query.trim().toLowerCase()
-            : "";
-    const filter = typeof params.filter === "string" ? params.filter : "";
-    const sort = typeof params.sort === "string" ? params.sort : "id-asc";
-    const pageParam = typeof params.page === "string" ? Number(params.page) : 1;
-    const page =
-        Number.isSafeInteger(pageParam) && pageParam > 0 ? pageParam : 1;
-    const current = await getCurrentAccount();
+    let query = "";
+    if (typeof params.query === "string") {
+        query = params.query.trim().toLowerCase();
+    }
+    let filter = "";
+    if (typeof params.filter === "string") {
+        filter = params.filter;
+    }
+    let sort = "id-asc";
+    if (typeof params.sort === "string") {
+        sort = params.sort;
+    }
+    let pageParam = 1;
+    if (typeof params.page === "string") {
+        pageParam = Number(params.page);
+    }
+    let page = 1;
+    if (Number.isSafeInteger(pageParam) && pageParam > 0) {
+        page = pageParam;
+    }
+    const current = await requireMeetingManagerPage();
     let hymns = await getAllHymns();
 
     hymns = hymns.filter((hymn) => {
@@ -58,26 +69,41 @@ export default async function HymnList({
         safePage * ITEMS_PER_PAGE
     );
     const start = (safePage - 1) * ITEMS_PER_PAGE;
-    const startItem = rows.length > 0 ? start + 1 : 0;
-    const endItem = rows.length > 0 ? startItem + rows.length - 1 : 0;
+    let startItem = 0;
+    if (rows.length > 0) {
+        startItem = start + 1;
+    }
+    let endItem = 0;
+    if (rows.length > 0) {
+        endItem = startItem + rows.length - 1;
+    }
+    let createButton = null;
+    if (current?.role === "admin") {
+        createButton = <CreateHymnButton />;
+    }
 
     return (
         <div>
-            <AdminToolbar
-                searchLabel="Search hymns"
-                searchPlaceholder="Search number or title"
-                filterLabel="Search field"
-                filterOptions={[
-                    { value: "id", label: "Hymn number" },
-                    { value: "title", label: "Title" },
-                ]}
-                sortOptions={[
-                    { value: "id-asc", label: "Number: low to high" },
-                    { value: "id-desc", label: "Number: high to low" },
-                    { value: "title-asc", label: "Title: A to Z" },
-                    { value: "title-desc", label: "Title: Z to A" },
-                ]}
-            />
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+                <div className="min-w-72 flex-1">
+                    <AdminToolbar
+                        searchLabel="Search hymns"
+                        searchPlaceholder="Search number or title"
+                        filterLabel="Search field"
+                        filterOptions={[
+                            { value: "id", label: "Hymn number" },
+                            { value: "title", label: "Title" },
+                        ]}
+                        sortOptions={[
+                            { value: "id-asc", label: "Number: low to high" },
+                            { value: "id-desc", label: "Number: high to low" },
+                            { value: "title-asc", label: "Title: A to Z" },
+                            { value: "title-desc", label: "Title: Z to A" },
+                        ]}
+                    />
+                </div>
+                {createButton}
+            </div>
             <AdminTable
                 columns={["Number", "Title", "Actions"]}
                 empty={rows.length === 0}

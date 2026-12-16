@@ -1,11 +1,10 @@
-import { neon } from "@neondatabase/serverless";
-import type { ExistingHymn, NewHymn } from "@/lib/interfaces/hymns";
-
-const sql = neon(process.env.DATABASE_URL!);
+import { getDatabase } from "@/lib/db/client";
+import type { ExistingHymn, NewHymn } from "@/lib/db/interfaces/hymns";
 
 export const ITEMS_PER_PAGE = 50;
 
 export async function getAllHymns(): Promise<ExistingHymn[]> {
+    const sql = getDatabase();
     const hymns = await sql`
         SELECT id, title
         FROM hymns
@@ -21,6 +20,7 @@ export async function getAllPaginatedHymns(
 ): Promise<ExistingHymn[]> {
     const searchTerm = `%${query}%`;
     const offset = (currentPage - 1) * limit;
+    const sql = getDatabase();
     const hymns = await sql`
         SELECT id, title
         FROM hymns
@@ -34,6 +34,7 @@ export async function getAllPaginatedHymns(
 
 export async function getHymnsCount(query: string = ""): Promise<number> {
     const searchTerm = `%${query}%`;
+    const sql = getDatabase();
     const hymns = await sql`
         SELECT COUNT(*)
         FROM hymns
@@ -43,6 +44,7 @@ export async function getHymnsCount(query: string = ""): Promise<number> {
 }
 
 export async function getHymnById(id: number): Promise<ExistingHymn | null> {
+    const sql = getDatabase();
     const hymns = await sql`
         SELECT id, title
         FROM hymns
@@ -57,6 +59,7 @@ export async function getHymnById(id: number): Promise<ExistingHymn | null> {
 export async function getHymnByTitle(
     title: string
 ): Promise<ExistingHymn | null> {
+    const sql = getDatabase();
     const hymns = await sql`
         SELECT id, title
         FROM hymns
@@ -69,6 +72,7 @@ export async function getHymnByTitle(
 }
 
 export async function createHymn(input: NewHymn): Promise<ExistingHymn> {
+    const sql = getDatabase();
     const hymns = await sql`
         INSERT INTO hymns (id, title)
         VALUES (${input.id}, ${input.title})
@@ -84,6 +88,7 @@ export async function updateHymnById(
     id: number,
     input: NewHymn
 ): Promise<ExistingHymn | null> {
+    const sql = getDatabase();
     const hymns = await sql`
         UPDATE hymns
         SET title = ${input.title}
@@ -97,6 +102,7 @@ export async function updateHymnById(
 }
 
 export async function deleteHymnById(id: number): Promise<ExistingHymn | null> {
+    const sql = getDatabase();
     const hymns = await sql`
         DELETE FROM hymns
         WHERE id = ${id}

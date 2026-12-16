@@ -27,7 +27,7 @@ import { requireMeetingManager } from "@/lib/auth/access";
 import type {
     MeetingFormErrors,
     NewSacramentMeeting,
-} from "@/lib/interfaces/meetings";
+} from "@/lib/db/interfaces/meetings";
 
 function refreshMeetings() {
     revalidatePath("/meetings", "layout");

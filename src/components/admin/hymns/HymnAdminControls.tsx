@@ -1,40 +1,32 @@
 "use client";
 
-import { useRef, useState, type SubmitEvent } from "react";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
+import type { HymnAdminItemProps } from "@/lib/db/interfaces/hymns";
 import AdminDeleteDialog from "../AdminDeleteDialog";
 import { deleteAdminHymn, updateAdminHymn } from "@/lib/actions/hymns-actions";
+import { useMutationForm } from "@/components/behaviors/useMutationForm";
 
 export default function HymnAdminControls({
     hymn,
     canEdit,
-}: {
-    hymn: ExistingHymn;
-    canEdit: boolean;
-}) {
+}: HymnAdminItemProps) {
     const router = useRouter();
     const viewRef = useRef<HTMLDialogElement>(null);
     const editRef = useRef<HTMLDialogElement>(null);
-    const [message, setMessage] = useState("");
+    const { formAction, pending, message, onReset, clearMessage } = useMutationForm(
+        (formData) => updateAdminHymn(String(hymn.id), formData),
+        () => {
+            close(editRef.current);
+            router.refresh();
+        }
+    );
 
     function open(dialog: HTMLDialogElement | null) {
         if (dialog) dialog.showModal();
     }
     function close(dialog: HTMLDialogElement | null) {
         if (dialog) dialog.close();
-    }
-
-    async function update(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        const result = await updateAdminHymn(String(hymn.id), form);
-        if (!result.success) {
-            setMessage(result.message);
-            return;
-        }
-        close(editRef.current);
-        router.refresh();
     }
 
     return (
@@ -49,7 +41,10 @@ export default function HymnAdminControls({
             {canEdit && (
                 <button
                     type="button"
-                    onClick={() => open(editRef.current)}
+                    onClick={() => {
+                        clearMessage();
+                        open(editRef.current);
+                    }}
                     className="font-semibold text-accent underline underline-offset-4 hover:text-accent-dark"
                 >
                     Edit
@@ -113,7 +108,7 @@ export default function HymnAdminControls({
                     className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/75"
                 >
                     <h2 className="text-2xl font-semibold">Edit hymn</h2>
-                    <form onSubmit={update} className="mt-5 space-y-4">
+                    <form action={formAction} onReset={onReset} className="mt-5 space-y-4">
                         <label className="block text-sm font-semibold">
                             Number
                             <input
@@ -147,6 +142,7 @@ export default function HymnAdminControls({
                             </button>
                             <button
                                 type="submit"
+                                disabled={pending}
                                 className="rounded-lg bg-action px-4 py-3 font-semibold hover:bg-action-hover"
                             >
                                 Save changes

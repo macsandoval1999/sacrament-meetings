@@ -1,16 +1,11 @@
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
-import type { NewSacramentMeeting } from "@/lib/interfaces/meetings";
+import type { AdminMeetingItemProps } from "@/lib/db/interfaces/meetings";
 import AdminMeetingOptions from "./AdminMeetingOptions";
 
 export default function MeetingCard({
     meeting,
     hymns,
     canEdit,
-}: {
-    meeting: NewSacramentMeeting;
-    hymns: ExistingHymn[];
-    canEdit: boolean;
-}) {
+}: AdminMeetingItemProps) {
     return (
         <article className="rounded-xl border border-border bg-surface p-5 shadow-sm">
             <div className="flex items-start justify-between gap-4">

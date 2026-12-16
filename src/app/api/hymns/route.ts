@@ -35,7 +35,7 @@ import {
  *   post:
  *     tags: [Hymns]
  *     summary: Create a hymn
- *     description: Requires a bishopric or admin session.
+ *     description: Requires an admin session.
  *     requestBody:
  *       required: true
  *       content:
@@ -48,7 +48,7 @@ import {
  *       '400':
  *         description: Invalid JSON or hymn data.
  *       '401': { description: Authentication required. }
- *       '403': { description: Bishopric or admin access required. }
+ *       '403': { description: Admin access required. }
  *       '409':
  *         description: Duplicate hymn ID or title.
  *       '415':

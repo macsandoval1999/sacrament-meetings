@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { canManageMeetings, getCurrentAccount } from "@/lib/auth/access";
+import { getCurrentAccount } from "@/lib/auth/access";
 import SectionLoading from "@/components/behaviors/SectionLoading";
 
 export default function ApiDocsLayout({ children }: { children: ReactNode }) {
@@ -23,6 +23,6 @@ async function ApiDocsAccess({ children }: { children: ReactNode }) {
     await connection();
     const account = await getCurrentAccount();
     if (!account) redirect("/login");
-    if (!canManageMeetings(account.role)) redirect("/dashboard");
+    if (account.role !== "admin") redirect("/dashboard");
     return children;
 }

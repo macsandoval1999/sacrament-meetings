@@ -12,17 +12,9 @@ import type {
     NewMeetingFormSubmission,
     MeetingFormErrors,
     NewSacramentMeeting,
-} from "@/lib/interfaces/meetings";
-import type { ExistingHymn } from "@/lib/interfaces/hymns";
-
-interface MeetingFormProps {
-    action: (
-        state: MeetingFormErrors,
-        formData: FormData
-    ) => Promise<MeetingFormErrors>;
-    meeting?: NewSacramentMeeting;
-    hymns: ExistingHymn[];
-}
+    MeetingFormProps,
+    MeetingFormFieldErrorProps,
+} from "@/lib/db/interfaces/meetings";
 
 const initialState: MeetingFormErrors = { message: "", errors: {} };
 const fieldClassName =
@@ -91,10 +83,7 @@ function getInitialValues(
 function FieldError({
     field,
     errors,
-}: {
-    field: keyof NewMeetingFormSubmission;
-    errors: MeetingFormErrors["errors"];
-}) {
+}: MeetingFormFieldErrorProps) {
     let message = "";
     const fieldErrors = errors[field];
     if (fieldErrors && fieldErrors.length > 0) {
