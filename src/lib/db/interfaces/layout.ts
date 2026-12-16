@@ -10,6 +10,10 @@ export interface MobileMenuProps {
     children: ReactNode;
 }
 
+export interface ManagerPageAccessProps {
+    children: ReactNode;
+}
+
 export interface SubNavLinkItem {
     href: string;
     label: string;
