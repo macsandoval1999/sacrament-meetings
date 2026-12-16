@@ -22,58 +22,18 @@ beforeEach(() => {
 });
 
 describe("manager page access", () => {
-    it("does not stream the admin shell or children before authorization", async () => {
-        let finishCheck: () => void = () => {
-            throw new Error("Authorization check did not start.");
-        };
-        vi.mocked(connection).mockResolvedValue(undefined);
-        vi.mocked(requireMeetingManagerPage).mockImplementation(
-            () =>
-                new Promise((resolve) => {
-                    finishCheck = () =>
-                        resolve({
-                            id: 1,
-                            displayName: "Manager",
-                            username: "manager",
-                            email: "manager@example.test",
-                            role: "bishopric",
-                        });
-                })
-        );
-
+    it("renders the page shell without waiting for a layout access check", async () => {
         const stream = await renderToReadableStream(
             createElement(
                 AdminLayout,
                 null,
-                createElement("p", null, "Protected content")
+                createElement("p", null, "Page heading")
             )
         );
-        const reader = stream.getReader();
-        const decoder = new TextDecoder();
-        const firstRead = reader.read();
-        const beforeAuthorization = await Promise.race([
-            firstRead,
-            new Promise<null>((resolve) => setTimeout(() => resolve(null), 50)),
-        ]);
-        if (beforeAuthorization) {
-            const shell = decoder.decode(beforeAuthorization.value);
-            expect(shell).not.toContain("Admin dashboard");
-            expect(shell).not.toContain("Protected content");
-        }
-
-        finishCheck();
-        let remaining = "";
-        if (!beforeAuthorization) {
-            const first = await firstRead;
-            remaining += decoder.decode(first.value, { stream: true });
-        }
-        let chunk = await reader.read();
-        while (!chunk.done) {
-            remaining += decoder.decode(chunk.value, { stream: true });
-            chunk = await reader.read();
-        }
-        expect(remaining).toContain("Admin dashboard");
-        expect(remaining).toContain("Protected content");
+        const shell = await new Response(stream).text();
+        expect(shell).toContain("Admin dashboard");
+        expect(shell).toContain("Page heading");
+        expect(requireMeetingManagerPage).not.toHaveBeenCalled();
     });
 
     it("does not return protected children when the authorization check redirects", async () => {

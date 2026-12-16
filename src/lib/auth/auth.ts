@@ -52,6 +52,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         strategy: "jwt",
     },
     callbacks: {
+        ...authConfig.callbacks,
         async jwt({ token, user }) {
             if (user) {
                 token.id = user.id;
@@ -59,14 +60,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 token.role = user.role;
             }
             return token;
-        },
-        async session({ session, token }) {
-            if (session.user) {
-                session.user.id = String(token.id);
-                session.user.username = token.username;
-                session.user.role = token.role;
-            }
-            return session;
         },
     },
 });

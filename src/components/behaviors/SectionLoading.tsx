@@ -72,6 +72,19 @@ export default function SectionLoading({
                 </div>
             </div>
         );
+    } else if (variant === "admin-overview") {
+        content = (
+            <div aria-hidden="true" className="mt-8 grid gap-4 md:grid-cols-3">
+                {Array.from({ length: 3 }, (_, index) => (
+                    <div key={index} className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
+                        <div className={`h-4 w-20 ${skeleton}`} />
+                        <div className={`mt-3 h-10 w-16 ${skeleton}`} />
+                        <div className={`mt-3 h-4 w-3/4 ${skeleton}`} />
+                        <div className={`mt-5 h-5 w-32 ${skeleton}`} />
+                    </div>
+                ))}
+            </div>
+        );
     } else if (variant === "admin-table") {
         content = (
             <div

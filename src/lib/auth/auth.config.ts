@@ -8,6 +8,14 @@ export const authConfig = {
         signIn: "/login",
     },
     callbacks: {
+        async session({ session, token }) {
+            if (session.user) {
+                session.user.id = String(token.id);
+                session.user.username = token.username;
+                session.user.role = token.role;
+            }
+            return session;
+        },
         authorized({ auth, request: { nextUrl } }) {
             const isLoggedIn = Boolean(auth?.user);
             const pathname = nextUrl.pathname;
@@ -22,7 +30,9 @@ export const authConfig = {
                 if (!isLoggedIn) return false;
                 if (
                     pathname.startsWith("/admin") ||
-                    pathname.startsWith("/api-docs")
+                    pathname.startsWith("/api-docs") ||
+                    pathname === "/meetings/new" ||
+                    /^\/meetings\/[^/]+\/edit$/.test(pathname)
                 ) {
                     if (
                         auth?.user?.role !== "bishopric" &&

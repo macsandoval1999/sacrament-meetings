@@ -6,5 +6,6 @@ export interface SectionLoadingProps {
         | "meeting-form"
         | "search"
         | "admin-table"
+        | "admin-overview"
         | "api-docs";
 }
